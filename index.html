@@ -195,10 +195,34 @@ footer{padding:26px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:10px 24px;ju
   .rv{opacity:1;transform:none}
   .step p,.deliv p,.idx .d,.rolebox li,.tk li{color:#333}
 }
+
+#about,#projects,#how-i-work,#toolkit,#contact,.case{scroll-margin-top:78px}
+.one-intro{max-width:60ch;color:var(--mute);font-size:clamp(1rem,2vw,1.14rem);margin:18px 0 0}
+.hero-actions{margin-top:24px}.pillbtn.primary{background:var(--white);color:var(--bg)}.pillbtn.primary:hover{background:#d6e5d7}
+.topic-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.topic{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:100px;padding:8px 14px;min-height:44px;background:transparent;color:var(--white);cursor:pointer}
+.topic:hover{border-color:var(--white)}.topic[aria-pressed="true"]{background:var(--white);color:var(--bg);border-color:var(--white)}
+.topic-answer{font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.46rem);line-height:1.45;max-width:58ch;min-height:2.9em;margin:12px 0 22px}
+.case-count{margin:0 0 10px}.case-list{display:grid;gap:8px}
+.case{border-radius:12px;border:1px solid var(--line);background:var(--panel);overflow:hidden}.case[hidden]{display:none}
+.case summary,.tool-expander summary{cursor:pointer;list-style:none}.case summary::-webkit-details-marker,.tool-expander summary::-webkit-details-marker{display:none}
+.case summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(15px,3vw,25px)}
+.case summary:focus-visible,.tool-expander summary:focus-visible{outline-offset:-3px}.case summary:hover{background:rgba(255,255,255,.038)}
+.case-text{display:grid;gap:4px;min-width:0}.case-text strong{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);font-weight:500;line-height:1.2}
+.case-tag{color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.14em}.case-intro{font-size:13px;color:var(--mute);max-width:69ch}
+.case-open{font-size:20px;align-self:start;line-height:1.2}.case-open::before{content:"＋"}.case[open] .case-open::before{content:"−"}
+.case-body{padding:0 clamp(15px,3vw,25px) clamp(15px,3vw,25px);border-top:1px solid var(--line-2)}.case-body h3{margin:18px 0 7px;font-size:14px}
+.case-steps{margin:0;padding-left:22px;color:var(--mute);font-size:13.5px}.case-steps li+li{margin-top:5px}
+.case-results{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.case-results li{border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;flex:1 1 152px}.case-results li strong{display:block;font-size:14px}.case-results li span{color:var(--mute);font-size:12px}
+.case-foot{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center;margin-top:18px}.case-foot>a{text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.tool-expander{padding-top:18px;margin-top:22px;border-top:1px solid var(--line)}.tool-expander summary{text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px}.tool-expander .tk,.tool-expander .edu,.languages{margin-top:20px}
+@media(max-width:550px){.hero-actions{gap:7px}.topic{font-size:12px;padding:8px 11px}.one-intro{margin-top:14px}.barnav a{font-size:8px;letter-spacing:.06em;padding:8px 5px}}
+@media print{.topic-list,.hero-actions{display:none}.case{border-color:#ccc;background:#fff}.case-intro,.case-steps,.case-results li span{color:#333}}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#stage">Skip to content</a>
+<a class="skip" href="#about">Skip to content</a>
 
 <header class="bar">
   <div class="bar-in">
@@ -427,198 +451,91 @@ const previousProjectIds={"partner-integration":"existing-integration","partner-
 const getPr=id=>DATA.projects.find(p=>p.id===(previousProjectIds[id]||id));
 
 
-$("#barnav").innerHTML='<a href="#/" data-ch="about">About</a><a href="#/projects" data-ch="projects">Projects</a><a href="#/toolkit" data-ch="toolkit">Toolkit</a>';
 
-function projectIndex(){
- return `
- <section class="panel deep rv">
-   <div class="shead"><h2>Explore the projects</h2><span class="par">${DATA.projects.length} projects</span></div>
-   <nav class="idx" aria-label="Project categories">
-    ${DATA.chapters.map((c,i)=>`<a href="#/c/${c.id}">
-      <span class="n">(${pad(i+1)})</span><span class="t">${E(c.title)}<em>${E(c.era)}</em></span>
-      <span class="d">${E(c.lede)}</span><span class="c">${chOf(c.id).length} →</span></a>`).join("")}
-   </nav>
- </section>`;
+const topics=[
+ ["start","Start here","Most projects start with a task people are tired of doing by hand or two tools that don’t talk. Here are a few ways I’ve tackled that.",[],["boutique-app","mirakl","confluence","briefing"]],
+ ["tools","I need a tool","I start with what people need to do in one place. Then I decide what the tool should let them change, what it should keep a record of, and what can stay as it is.",["model","record"]],
+ ["integrate","Connect my systems","I work out which data belongs where, when it needs to move and what should happen when a call fails. In one integration I joined both API responses before saving so I didn’t write a partial record.",["integrate"]],
+ ["automate","Automate a task","I look for the steps people repeat in the same way, automate those, and leave the decisions that need judgement to the person doing the work.",["origin"]],
+ ["report","Make sense of my data","I start with the question someone needs to answer. Then I work back to the data, the calculations and a view they can actually use.",["warehouse","forward"]],
+ ["ai","Could AI help?","I use code for the numbers. If AI can help with the repetitive part, like putting together a first draft, the person still gets to check it and decide what to do.",["number"]],
+ ["all","All projects","Here’s everything in the portfolio. Open any example to see what I did, how I approached it and what it delivered.",[]]
+].map(([id,label,reply,groups,ids=[]])=>({id,label,reply,groups,ids}));
+function works(t,p){return t.id==="all"||t.ids.includes(p.id)||t.groups.includes(p.ch);}
+function details(p){
+ const c=getCh(p.ch);
+ return `<details class="case" id="case-${p.id}" data-case="${p.id}">
+  <summary><span class="case-text"><span class="case-tag">${E(c.era)}</span><strong>${p.name}</strong><span class="case-intro">${E(p.what)}</span></span><span class="case-open" aria-hidden="true"></span></summary>
+  <div class="case-body">
+   <h3>How I did it</h3><ol class="case-steps">${p.setup.map(s=>`<li>${s}</li>`).join("")}</ol>
+   <h3>What it delivered</h3><ul class="case-results">${p.delivered.map(d=>`<li><strong>${d[0]}</strong><span>${E(d[1])}</span></li>`).join("")}</ul>
+   <div class="case-foot"><div class="tools">${p.tools.map(t=>`<span>${E(t)}</span>`).join("")}</div><a href="#/p/${p.id}">Link to this project</a></div>
+  </div>
+ </details>`;
 }
 function home(){
  return `
- <section class="panel hero rv">
-   <div class="kick"><span class="lbl">About me &amp; projects</span><span class="lbl">${E(P.location)}</span></div>
-   <div class="idcard">
-     <img src="${PHOTO}" alt="${E(P.name)}">
-     <div><h1 class="namemark">${E(P.name)}</h1><p class="rolemark">${E(P.discipline)}</p></div>
-   </div>
-   <p class="thesis">${E(P.thesis)}</p>
-   <div class="hero-foot">
-     <div class="brief"><p>${E(P.intro)}</p><p>${E(P.intro2)}</p><p>${E(P.intro3)}</p></div>
-     <div class="now">
-       <span class="lbl">What I can help with</span>
-       <ul><li>Build a simple tool when a spreadsheet is no longer enough.</li><li>Connect the systems you already use.</li><li>Automate a task you keep doing by hand.</li></ul>
-       <div class="hero-actions"><a class="pillbtn" href="#/projects">See the projects</a><a class="pillbtn" href="#/contact">Get in touch</a></div>
-     </div>
-   </div>
+ <section class="panel hero" id="about" tabindex="-1">
+  <div class="kick"><span class="lbl">About me &amp; projects</span><span class="lbl">${E(P.location)}</span></div>
+  <div class="idcard"><img src="${PHOTO}" alt="${E(P.name)}"><div><h1 class="namemark">${E(P.name)}</h1><p class="rolemark">${E(P.discipline)}</p></div></div>
+  <p class="thesis">${E(P.thesis)}</p><p class="one-intro">${E(P.intro)}</p>
+  <div class="hero-actions"><a class="pillbtn primary" href="#projects">See what I build</a><a class="pillbtn" href="#contact">Get in touch</a></div>
  </section>
- <section class="panel rv">
-   <div class="shead"><h2>How I work</h2><span class="par">From idea to something you can use</span></div>
-   <div class="steps">
-     <article class="step"><span class="sn">(01)</span><h3>Understand the work</h3><p>I start with how people do it today: where they lose time, what has to stay manual, and what would make a difference.</p></article>
-     <article class="step"><span class="sn">(02)</span><h3>Decide what to build</h3><p>I choose what to keep and what to change. In one integration, for example, I combined two API responses before saving so the tool wouldn’t write a partial record.</p></article>
-     <article class="step"><span class="sn">(03)</span><h3>Build it and try it</h3><p>I build, check what happens with real inputs and fix what gets in the way. A tool should be easier to use than the process it replaces.</p></article>
-   </div>
+ <section class="panel deep" id="projects" tabindex="-1">
+  <div class="shead"><h2>What would you like to make easier?</h2></div>
+  <div class="topic-list" role="group" aria-label="Choose a problem">${topics.map(t=>`<button type="button" class="topic" data-topic="${t.id}" aria-pressed="${t.id==="start"}" aria-controls="topic-answer case-list">${E(t.label)}</button>`).join("")}</div>
+  <p class="topic-answer" id="topic-answer" aria-live="polite"></p><p class="lbl case-count" id="case-count"></p>
+  <div class="case-list" id="case-list">${DATA.projects.map(details).join("")}</div>
  </section>
- ${projectIndex()}`;
-}
-function chapter(id){
- const c=getCh(id); if(!c) return home();
- const i=DATA.chapters.indexOf(c), prev=DATA.chapters[i-1], next=DATA.chapters[i+1];
- const list=chOf(id);
- return `
- <section class="panel rv">
-   <div class="crumb"><a href="#/">Index</a><span>/</span><span>Chapter ${pad(i+1)}</span></div>
-   <div class="chgrid">
-     <div>
-       <span class="par">(${E(c.era)})</span>
-       <h1 class="dsp" style="font-size:clamp(2rem,6.4vw,4.6rem);text-transform:uppercase;margin-top:16px">${E(c.title)}</h1>
-     </div>
-     <p class="chlede">${E(c.lede)}</p>
-   </div>
+ <section class="panel" id="how-i-work" tabindex="-1">
+  <div class="shead"><h2>How I work</h2><span class="par">From idea to something you can use</span></div>
+  <div class="steps">
+   <article class="step"><span class="sn">(01)</span><h3>Understand the work</h3><p>I start with how people do it today: where they lose time, what has to stay manual, and what would make a difference.</p></article>
+   <article class="step"><span class="sn">(02)</span><h3>Decide what to build</h3><p>I look at what can stay and what needs changing. Sometimes the answer is a small integration, not another app.</p></article>
+   <article class="step"><span class="sn">(03)</span><h3>Build it and try it</h3><p>I test it with real inputs and fix what gets in the way. A tool should be easier to use than the process it replaces.</p></article>
+  </div>
+  <details class="tool-expander" id="toolkit">
+   <summary>Tools, education and languages</summary>
+   <div class="tk">${DATA.toolkit.map(t=>`<div><h4>${E(t.group)}</h4><ul>${t.items.map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+   <div class="edu">${DATA.education.map(r=>`<div><h3>${E(r.title)}</h3><p>${E(r.org)}</p></div>`).join("")}</div>
+   <p class="languages">${DATA.languages.map(E).join(" · ")}</p>
+  </details>
  </section>
-
- ${list.length?`
- <section class="panel rv">
-   <div class="shead"><h2>What I built</h2><span class="par">(${pad(list.length)} ${list.length===1?"system":"systems"})</span></div>
-   <nav class="plist">
-     ${list.map((p,k)=>`
-       <a href="#/p/${p.id}">
-         <span class="n">(${pad(k+1)})</span>
-         <span><h3>${p.name}</h3><p>${E(p.what)}</p></span>
-         <span class="go">Open</span>
-       </a>`).join("")}
-   </nav>
- </section>`:""}
-
- <nav class="pager">
-   ${prev?`<a href="#/c/${prev.id}"><em>← Previous</em><b>${E(prev.title)}</b></a>`:`<a href="#/"><em>← Back</em><b>Index</b></a>`}
-   ${next?`<a href="#/c/${next.id}"><em>Next →</em><b>${E(next.title)}</b></a>`:`<a href="#/contact"><em>End of the path →</em><b>Contact</b></a>`}
- </nav>`;
-}
-
-function project(id){
- const p=getPr(id); if(!p) return home();
- const c=getCh(p.ch), sibs=chOf(p.ch), k=sibs.indexOf(p);
- const prev=sibs[k-1], next=sibs[k+1];
- return `
- <section class="panel rv">
-   <div class="crumb"><a href="#/">Index</a><span>/</span><a href="#/c/${c.id}">${E(c.title)}</a><span>/</span><span>${pad(k+1)}</span></div>
-   <h1 class="ptitle">${p.name}</h1>
-   <div class="pmeta">
-     
-     <span>When — <b>${E(p.when)}</b></span>
-     <span>Area — <b>${E(c.era)}</b></span>
-   </div>
-   <p class="pwhat">${E(p.what)}</p>
- </section>
-
- <section class="panel rv">
-   <div class="shead"><h2>How I approached it</h2><span class="par">(The build)</span></div>
-   <div class="steps">
-     ${p.setup.map((s,n)=>`<div class="step"><span class="sn">(${pad(n+1)})</span><p>${s}</p></div>`).join("")}
-   </div>
-   ${p.note?`<p class="lbl" style="margin-top:22px;letter-spacing:.14em">Constraint — ${E(p.note)}</p>`:""}
- </section>
-
- <section class="panel deep rv">
-   <div class="shead"><h2>What it delivered</h2><span class="par">(The result)</span></div>
-   <div class="deliv">
-     ${p.delivered.map(d=>`<div><span class="num">${d[0]}</span><p>${E(d[1])}</p></div>`).join("")}
-   </div>
- </section>
-
- <section class="panel rv">
-   <div class="shead"><h2>Built with</h2><span class="par">(Stack)</span></div>
-   <div class="tools">${p.tools.map(t=>`<span>${E(t)}</span>`).join("")}</div>
- </section>
-
- <nav class="pager">
-   ${prev?`<a href="#/p/${prev.id}"><em>← Previous</em><b>${prev.name}</b></a>`
-        :`<a href="#/c/${c.id}"><em>← Back to chapter</em><b>${E(c.title)}</b></a>`}
-   ${next?`<a href="#/p/${next.id}"><em>Next →</em><b>${next.name}</b></a>`
-        :`<a href="#/c/${c.id}"><em>Chapter complete →</em><b>${E(c.title)}</b></a>`}
- </nav>`;
-}
-
-function toolkit(){
- return `
- <section class="panel rv">
-   <div class="crumb"><a href="#/">Index</a><span>/</span><span>Toolkit</span></div>
-   <h1 class="ptitle">The stack</h1>
-   <p class="pwhat">Listed only where a system in this portfolio backs it up. Every line here has a page you can open.</p>
- </section>
-
- <section class="panel deep rv">
-   <div class="shead"><h2>Tools</h2><span class="par">(In practice)</span></div>
-   <div class="tk">
-     ${DATA.toolkit.map(t=>`<div><h4>${E(t.group)}</h4><ul>${t.items.map(i=>`<li>${E(i)}</li>`).join("")}</ul></div>`).join("")}
-   </div>
- </section>
-
- <section class="panel rv">
-   <div class="shead"><h2>Education</h2><span class="par">(Formal)</span></div>
-   <div class="edu">
-     ${DATA.education.map(e=>`<div><p class="w">${E(e.when)}</p><h3>${E(e.title)}</h3><p>${E(e.org)}</p>${e.note?`<p>${E(e.note)}</p>`:""}</div>`).join("")}
-   </div>
-   <div class="shead" style="margin-top:clamp(30px,5vw,56px)"><h2>Languages</h2><span class="par">(Spoken)</span></div>
-   <div class="tools">${DATA.languages.map(l=>`<span>${E(l)}</span>`).join("")}</div>
- </section>
-
- ${DATA.interests.length?`
- <section class="panel deep rv">
-   <div class="shead"><h2>Beyond the work</h2><span class="par">(Off the clock)</span></div>
-   <div class="edu">${DATA.interests.map(x=>`<div><h3>${E(x.name)}</h3><p>${E(x.note)}</p></div>`).join("")}</div>
- </section>`:""}`;
-}
-
-function contact(){
- const rows=[`<a href="mailto:${P.email}"><span>${E(P.email)}</span><em>Email</em></a>`,
-             `<a href="${P.linkedin}" target="_blank" rel="noopener"><span>LinkedIn</span><em>Profile</em></a>`];
- if(P.showPhone&&P.phone) rows.push(`<a href="tel:${P.phone.replace(/\s/g,"")}"><span>${E(P.phone)}</span><em>Phone</em></a>`);
- if(P.cvUrl) rows.push(`<a href="${P.cvUrl}" target="_blank" rel="noopener"><span>Curriculum vitae</span><em>PDF</em></a>`);
- rows.push(`<a href="https://joao-pintomachado.github.io/"><span>joao-pintomachado.github.io</span><em>This site</em></a>`);
- rows.push(`<span><span>${E(P.location)}</span><em>Based in</em></span>`);
- return `
- <section class="panel rv">
-   <div class="crumb"><a href="#/">Index</a><span>/</span><span>Contact</span></div>
-   <span class="par">(End of the path)</span>
-   <h1 class="cbig" style="margin-top:18px">Let's talk about<br>what you need built</h1>
-   <p class="pwhat">${E(P.availability)}</p>
-   <div class="clist">${rows.join("")}</div>
+ <section class="panel" id="contact" tabindex="-1">
+  <div class="shead"><h2>Tell me what’s getting in the way</h2></div><p class="one-intro">${E(P.availability)}</p>
+  <div class="hero-actions"><a class="pillbtn primary" href="mailto:${E(P.email)}">Email me</a><a class="pillbtn" href="${E(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></div>
  </section>`;
 }
-
-/* ---------- router ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-
-function route(){
- const q=(location.hash||"#/").replace(/^#\/?/,"").split("/");
- const a=q[0],b=q[1];
- let html,mark=null;
- if(a==="projects"){html=`<section class="panel rv"><h1 class="ptitle">Projects</h1><p class="pwhat">What I built, how I approached it and what it was used for.</p></section>${projectIndex()}`;mark="projects"}
- else if(a==="c"&&b){html=chapter(b);mark="projects"}
- else if(a==="p"&&b){const p=getPr(b);html=project(b);mark=p?"projects":null}
- else if(a==="toolkit"){html=toolkit();mark="toolkit"}
- else if(a==="contact"){html=contact()}
- else {html=home();mark="about"}
-
- const s=$("#stage");
- s.innerHTML=`<div class="enter">${html}</div>`;
- document.querySelectorAll("#barnav a").forEach(x=>x.classList.toggle("on",x.dataset.ch===mark));
- s.querySelectorAll(".rv").forEach((n,i)=>{n.style.transitionDelay=(i*70)+"ms";io.observe(n)});
- window.scrollTo({top:0,behavior:"instant"});
- s.focus({preventScroll:true});
+const stage=$("#stage");
+$("#barnav").innerHTML='<a href="#about">About</a><a href="#projects">Projects</a><a href="#how-i-work">How I work</a>';
+document.querySelector(".logo").setAttribute("href","#about");
+document.querySelector(".bar .pillbtn").setAttribute("href","#contact");
+stage.innerHTML=home();
+function setTopic(id){
+ const t=topics.find(x=>x.id===id)||topics[0];
+ for(const p of DATA.projects){const el=document.getElementById("case-"+p.id),show=works(t,p);el.hidden=!show;if(!show)el.open=false;}
+ for(const b of stage.querySelectorAll("[data-topic]"))b.setAttribute("aria-pressed",String(b.dataset.topic===t.id));
+ document.getElementById("topic-answer").textContent=t.reply;
+ document.getElementById("case-count").textContent=DATA.projects.filter(p=>works(t,p)).length+" examples · tap or click to open";
 }
-addEventListener("hashchange",route);
-addEventListener("beforeprint",()=>document.querySelectorAll(".rv").forEach(n=>n.classList.add("in")));
-route();
+stage.addEventListener("click",ev=>{const btn=ev.target.closest("[data-topic]");if(btn)setTopic(btn.dataset.topic);});
+function moveTo(el,focus){if(el)requestAnimationFrame(()=>{el.scrollIntoView({block:"start"});if(focus)focus.focus({preventScroll:true});});}
+function readAddress(){
+ const hash=location.hash;
+ if(hash.startsWith("#/p/")){
+  const p=getPr(hash.slice(4));if(!p)return;
+  setTopic("all");const el=document.getElementById("case-"+p.id);el.open=true;moveTo(el,el.querySelector("summary"));return;
+ }
+ if(hash.startsWith("#/c/")){
+  const chap=hash.slice(4),id=({model:"tools",record:"tools",integrate:"integrate",origin:"automate",warehouse:"report",forward:"report",number:"ai"})[chap]||"all";
+  setTopic(id);const el=document.getElementById("projects");moveTo(el,el);return;
+ }
+ const id=({"#/projects":"projects","#/toolkit":"toolkit","#/contact":"contact","#/":"about"})[hash];
+ if(id){const el=document.getElementById(id);if(id==="toolkit"){el.open=true;moveTo(el,el.querySelector("summary"));}else moveTo(el,el);}
+}
+setTopic("start");
+addEventListener("hashchange",readAddress);
+if(location.hash)requestAnimationFrame(()=>{readAddress();if(/^#[a-z-]+$/.test(location.hash))moveTo(document.getElementById(location.hash.slice(1)));});
 </script>
 </body>
 </html>
