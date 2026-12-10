@@ -230,7 +230,7 @@ profile:{
   discipline:"Partner Integrations · Client Delivery · Automation",
   thesis:"I work with marketplace partners and build the tools that help them.",
   intro:"I’ve spent around four years in client-facing roles with a technical focus. When a partner or a team needs something their existing tools don’t do, I work out what needs to change and build it.",
-  intro2:"At Farfetch, a partner changed its business model and wanted to avoid a more expensive integration. I gathered their requirements and proposed keeping the existing integration. Our team set up weekly instructions for activating new products, and I manage the automated delivery of the Looker extract.",
+  intro2:"At Farfetch, a partner changed its business model and wanted to avoid a more expensive integration. I gathered their requirements and proposed keeping the existing integration. I manage the automatic delivery of the weekly Looker extract that supports new product activation.",
   intro3:"I’ve built 15 automations across my roles and completed the Executive Master in Business Analytics &amp; AI at Porto Business School. The projects below explain what I did, how I built each one and what it was used for.",
   now:[
    ["Account Manager — Merchant Brand Operations, Farfetch","Current role, since Jan 2026"],
@@ -288,7 +288,7 @@ chapters:[
     points:["Own commercial performance for boutique partners across the Middle East and Europe","Write SQL against the commercial data warehouse for sell-through, stock ageing and YoY analysis","Built several dashboards in Looker and use it to analyse boutique performance","Gathered partner requirements and proposed retaining an existing integration when the partner changed its business model"]}]},
 
  {id:"forward",era:"2026 →",title:"Education and personal projects",
-  lede:"I completed the Executive Master at Porto Business School and built the application for our team capstone.",
+  lede:"I completed the Executive Master at Porto Business School and designed and built the application for my capstone.",
   roles:[
    {title:"Executive Master in Business Analytics & Artificial Intelligence",org:"Porto Business School — University of Porto",when:"Jan 2026 – Dec 2026",
     points:["Executive Master diploma, 60 ECTS","Machine learning, predictive modelling, data engineering, BI, data visualisation, AI governance"]}]}
@@ -346,7 +346,7 @@ projects:[
 
 {id:"partner-integration",ch:"model",name:"Keeping a Partner’s Existing Integration",org:"Farfetch",when:"2026",
  what:"One partner at Farfetch changed its business model and wanted to avoid paying for a new integration.",
- setup:["I found out what they needed to activate new products and suggested keeping the integration they already had.", "We set up a weekly email with instructions. I manage the automatic delivery of the Looker extract."],
+ setup:["I found out what they needed to activate new products and suggested keeping the integration they already had.", "I manage the automatic delivery of the weekly Looker extract used for product activation."],
  delivered:[["Weekly", "The partner gets the extract and instructions for activating new products."]],
  tools:["Looker","Marketplace integrations","Partner requirements"]},
 
@@ -363,17 +363,16 @@ projects:[
  tools:["Google Apps Script","JavaScript","Chart.js","LockService","Google Sheets"]},
 
 {id:"briefing",ch:"model",name:"AI Partner Briefing Engine",org:"Farfetch",when:"2026",
- what:"I designed and built the tool that prepares monthly briefs for over 100 boutiques.",
- setup:["I use Looker for the current figures. The first step pulls relevant context from past partner conversations.", "The second step combines that context with the figures and uses Claude to write the brief in Google Docs.", "I run the work in batches to stay within Apps Script’s runtime and the API limits."],
- delivered:[["100<i>+</i>", "Boutiques covered each month."], ["≈50<i>h</i>", "Estimated preparation time saved per month."]],
- tools:["Google Apps Script","Anthropic Claude API","Looker","Google Docs API","Queue-based execution"],
- note:"Built with no admin privileges, no cloud project creation and no local API auth."},
+ what:"I set up a workflow that gives account managers draft monthly emails for over 100 boutiques.",
+ setup:["I wanted the full partner history included so older discussions wouldn’t get lost.","The workflow brings Looker figures together with the history, extracts the relevant context and prepares a draft email.","Account managers use the drafts as a starting point for their own emails."],
+ delivered:[["100<i>+</i>","Boutiques covered each month."],["≈50<i>h</i>","Estimated preparation time saved per month."]],
+ tools:["Google Apps Script","Looker","Google Docs","Email drafts"]},
 
 {id:"confluence",ch:"model",name:"Confluence Reporting Pipeline",org:"Farfetch",when:"2026",
- what:"I wrote a script to update the monthly Confluence reports without rebuilding each page by hand.",
- setup:["I used Python to read the reporting data and determine the period, then sent the updates through the Confluence API.", "I scheduled it in GitHub Actions and added a command-line option to rerun an individual page."],
- delivered:[["Monthly", "Reports update on a schedule; a single page can be rerun separately."]],
- tools:["Python","GitHub Actions","Confluence API","Google Sheets"]},
+ what:"I set up a workflow to update the monthly Confluence reports without rebuilding each page by hand.",
+ setup:["I chose GitHub Actions because I couldn’t create a GCP project or run local authentication.","I connected the scheduled Apps Script export from Sheets to the Python workflow.","I defined how to group stores that share a Confluence page before the workflow updates it through the API."],
+ delivered:[["Monthly","Shared reports update on a schedule."],["One page","The workflow can also be rerun for an individual page."]],
+ tools:["Python","GitHub Actions","Google Apps Script","Confluence API","Google Sheets"]},
 
 {id:"tracker",ch:"model",name:"Partner Task Tracker &amp; Doc Sync",org:"Farfetch",when:"2026",
  what:"I designed and built a tracker for partner tasks and wrote a separate script to sync partner documents.",
@@ -381,10 +380,16 @@ projects:[
  delivered:[["9", "Partner documents kept in sync."]],
  tools:["Google Apps Script","HTML / JS / CSS","Google Drive","Google Docs API"]},
 
+{id:"partner-transition",ch:"model",name:"Partner Transition Tracker",org:"Farfetch",when:"2026",
+ what:"I worked on a tracker for account managers to follow partners moving to a first-party (1P) model.",
+ setup:["I defined what account managers needed to see and edit in the web app.","I tested it against the shared sheet and found that the headers weren’t always on the first row.","The Apps Script app reads columns by their headers and shows each partner’s transition status."],
+ delivered:[["Tested","I tested the app against the source sheet."]],
+ tools:["Google Apps Script","Google Sheets"]},
+
 {id:"scoring",ch:"forward",name:"Store Location Scoring Engine",org:"Capstone · Porto Business School",when:"2026",
- what:"For our capstone, I designed and built a Python and SQL application to compare potential store locations in Portugal.",
- setup:["I used spatial joins to combine census, mapping and purchasing-power data, including INE BGRI, geoapi.pt and Overture Maps.", "I used a weighted model with adjustable inputs. Our team checked the scores against how existing stores performed."],
- delivered:[["Ranked", "The app scores locations using weights you can inspect and change."]],
+ what:"For my Porto Business School capstone, I designed and built a Python and SQL application to compare potential store locations in Portugal.",
+ setup:["I used spatial joins to combine census, mapping and purchasing-power data, including INE BGRI, geoapi.pt and Overture Maps.","I used a weighted model and made its weights adjustable so a user could see how the assumptions affect the score."],
+ delivered:[["Ranking","Locations can be compared on the same criteria."],["22","Historical stores used to test the scores against sales."]],
  tools:["Python","SQL","Spatial joins","INE BGRI","geoapi.pt","Overture Maps"]},
 
 {id:"budget",ch:"forward",name:"Banking &amp; Budget Automation",org:"Personal",when:"Ongoing",
