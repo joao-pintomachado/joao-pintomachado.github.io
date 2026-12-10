@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>João Pinto Machado — CV &amp; Project Portfolio</title>
+<title>João Pinto Machado · Tools, Integrations and Automation</title>
 <meta name="description" content="CV and project portfolio. Fifteen systems built inside commercial roles — what each one is, how it was set up, what it delivered.">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,8 @@ h1,h2,h3{margin:0;font-weight:400}
 .namemark{font-family:var(--serif);font-weight:400;font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.1;letter-spacing:.1em;text-transform:uppercase;margin:0}
 .rolemark{margin:6px 0 0;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .rolenow{margin:22px 0 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);max-width:46ch;line-height:1.7}
-.thesis{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6.6vw,4.9rem);line-height:.98;letter-spacing:-.015em;text-transform:uppercase;max-width:15ch;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.step h3{margin:0 0 8px;font-size:1.04rem;color:var(--white)}
+.thesis{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6.6vw,4.9rem);line-height:.98;letter-spacing:-.015em;text-transform:uppercase;max-width:19ch;margin:0}
 .hero-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,40%);gap:clamp(20px,4vw,50px);align-items:start;margin-top:clamp(26px,4.6vw,50px);border-top:1px solid var(--line-2);padding-top:24px}
 .hero-foot p{margin:0;color:var(--mute);font-size:13.5px;max-width:56ch}
 .brief{display:grid;gap:14px}
@@ -211,7 +212,7 @@ footer{padding:26px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:10px 24px;ju
 
 <footer>
   <span>João Pinto Machado — Porto, Portugal</span>
-  <span>SQL · BI Modelling · Python Automation · CRM Architecture</span>
+  <span>Tools · Integrations · Automation</span>
 </footer>
 
 <script>
@@ -225,73 +226,62 @@ footer{padding:26px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:10px 24px;ju
 const DATA = {
 
 profile:{
-  name:"João Pinto Machado",
-  role:"Account Manager at Farfetch",
-  discipline:"Partner Integrations · Client Delivery · Automation",
-  thesis:"I work with marketplace partners and build the tools that help them.",
-  intro:"I’ve spent around four years in client-facing roles with a technical focus. When a partner or a team needs something their existing tools don’t do, I work out what needs to change and build it.",
-  intro2:"At Farfetch, a partner changed its business model and wanted to avoid a more expensive integration. I gathered their requirements and proposed keeping the existing integration. I manage the automatic delivery of the weekly Looker extract that supports new product activation.",
-  intro3:"I’ve built 15 automations across my roles and completed the Executive Master in Business Analytics &amp; AI at Porto Business School. The projects below explain what I did, how I built each one and what it was used for.",
-  now:[
-   ["Account Manager — Merchant Brand Operations, Farfetch","Current role, since Jan 2026"],
-   ["Executive Master in Business Analytics &amp; AI — Porto Business School","Completed in 2026"],
-   ["Solutions engineering · technical delivery · integrations","What I'm looking for — remote or Porto"]],
-  stats:[
-   ["15","Automations built across my roles"],
-   ["~4","Years in technical client-facing work"],
-   ["5<i>+</i>","Years in commercial roles"],
-   ["2026","Executive Master in Business Analytics &amp; AI"]],
-  location:"Porto, Portugal",
-  email:"joao.pintomachado@gmail.com",
-  linkedin:"https://www.linkedin.com/in/joao-pinto-machado/",
-  cvUrl:"",
-  availability:"Based in Porto. Open to solutions engineering, technical client delivery and integrations roles in Porto or remote from Portugal."
+  "name": "João Pinto Machado",
+  "discipline": "Tools · Integrations · Automation",
+  "thesis": "I build tools that make people’s work easier.",
+  "intro": "Tell me what takes too long, what keeps breaking, or what your tools won’t let you do. I’ll work out what needs to change and build it.",
+  "intro2": "Sometimes that means connecting two systems so nobody has to copy the same data twice. Sometimes it’s a web app that replaces a shared spreadsheet, or a script that takes a monthly task off someone’s hands.",
+  "intro3": "I design the solution, build it and test it against the real workflow. What I enjoy most is taking a problem that starts with “there must be a better way” and leaving people with something they can actually use.",
+  "location": "Porto, Portugal",
+  "email": "joao.pintomachado@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/joao-pinto-machado/",
+  "cvUrl": "",
+  "availability": "If you have a process that takes too much manual work, tools that don’t talk to each other, or an idea you’d like to try, tell me where you’re stuck. I’m based in Porto and open to remote work."
 },
 
 chapters:[
- {id:"origin",era:"2020 — 2021",title:"Early roles",
-  lede:"I started in customer onboarding and sales operations. E-goi was the first tool I used to automate a recurring process.",
-  roles:[
-   {title:"Operations Manager",org:"LovelyMemories Lda · Porto",when:"2020 – 2021",
-    points:["Ran customer onboarding end to end — the repetitive part was mine to do","Automated the onboarding sequence on E-goi, my first production automation"]},
-   {title:"Sales Manager",org:"Product Masters Lda · Porto",when:"2020 – 2021",
-    points:["Sales operations, commission calculation and payment scheduling","Commission maths done monthly, by hand, in a spreadsheet"]}]},
-
- {id:"record",era:"2021 — 2022",title:"Sales and CRM",
-  lede:"At Dott.pt, I worked with marketplace sellers and built the CRM the sales team used.",
-  roles:[
-   {title:"Inside Sales Manager",org:"Dott.pt · Porto",when:"Apr 2021 – Apr 2022",
-    points:["Managed seller onboarding and performance guidance across the marketplace","Designed and built the commercial team's CRM from scratch","Used SQL over marketplace seller data to replace manual reporting exports"]}]},
-
- {id:"integrate",era:"2022 — 2023",title:"Systems integration",
-  lede:"At Worten, I worked with marketplace partners and built integrations and CRM workflows.",
-  roles:[
-   {title:"Iberian Business Developer",org:"Worten · Porto",when:"May 2022 – Sep 2023",
-    points:["Seller acquisition across Iberian marketplaces using data-driven prospecting","Built the Mirakl → Insightly → Power BI pipeline","Automated CRM workflows across Salesforce and HubSpot"]}]},
-
- {id:"warehouse",era:"2023 — 2024",title:"Project management and reporting",
-  lede:"As a Project Manager at Worten, I used SQL and Python alongside the work of running projects across teams.",
-  roles:[
-   {title:"Project Manager",org:"Worten · Porto",when:"Sep 2023 – Aug 2024",
-    points:["Led cross-functional projects end to end: scoping, timelines, delivery, stakeholder communication","Queried the enterprise data warehouse for the recurring reporting used at C-level","Ran the discontinued-product analytics programme","Built a Python algorithm for leaflet photo distribution"]}]},
-
- {id:"number",era:"2024 — 2025",title:"Sales management and reporting",
-  lede:"At PortalPRO, I led sales in real estate and condominium administration and built recurring reports for management.",
-  roles:[
-   {title:"Senior Sales Manager",org:"PortalPRO Portugal · Porto",when:"Sep 2024 – Dec 2025",
-    points:["Drove 200% revenue growth across Real Estate and Condominium Administration","Delivered 1,000+ service sales","Built the recurring performance reporting senior management ran on","Trained and mentored the sales team"]}]},
-
- {id:"model",era:"2026",title:"Partner integrations and tools",
-  lede:"At Farfetch, I manage boutique accounts and build tools for partner reporting and operations.",
-  roles:[
-   {title:"Account Manager — Merchant Brand Operations",org:"Farfetch · Porto",when:"Jan 2026 – Present",
-    points:["Own commercial performance for boutique partners across the Middle East and Europe","Write SQL against the commercial data warehouse for sell-through, stock ageing and YoY analysis","Built several dashboards in Looker and use it to analyse boutique performance","Gathered partner requirements and proposed retaining an existing integration when the partner changed its business model"]}]},
-
- {id:"forward",era:"2026 →",title:"Education and personal projects",
-  lede:"I completed the Executive Master at Porto Business School and designed and built the application for my capstone.",
-  roles:[
-   {title:"Executive Master in Business Analytics & Artificial Intelligence",org:"Porto Business School — University of Porto",when:"Jan 2026 – Dec 2026",
-    points:["Executive Master diploma, 60 ECTS","Machine learning, predictive modelling, data engineering, BI, data visualisation, AI governance"]}]}
+  {
+    "id": "model",
+    "era": "Internal tools",
+    "title": "Give people one place to work",
+    "lede": "I build web apps for work that’s hard to manage in shared files: checking progress, making updates and keeping a history."
+  },
+  {
+    "id": "integrate",
+    "era": "APIs and data",
+    "title": "Connect systems that don’t talk",
+    "lede": "I work out what each system needs to know, then decide when to read, combine and write the data."
+  },
+  {
+    "id": "origin",
+    "era": "Recurring work",
+    "title": "Take repetitive work off people’s hands",
+    "lede": "I automate the steps that always follow the same rules and leave the decisions that need judgement to people."
+  },
+  {
+    "id": "record",
+    "era": "Workflows and records",
+    "title": "Build a process people can follow",
+    "lede": "I define the records, steps and rules first, so the tool fits the work."
+  },
+  {
+    "id": "warehouse",
+    "era": "Reporting and analysis",
+    "title": "Make data useful",
+    "lede": "I build dashboards and reports around the questions people need to answer, with figures they can compare over time."
+  },
+  {
+    "id": "number",
+    "era": "Applied AI",
+    "title": "Use AI where it helps",
+    "lede": "I use code for the numbers and let the model help with the draft. The person using it still decides what to send."
+  },
+  {
+    "id": "forward",
+    "era": "Study and personal builds",
+    "title": "Build something to test an idea",
+    "lede": "I build and test ideas outside my day-to-day work too, from a location scoring app to a personal budgeting tool."
+  }
 ],
 
 projects:[
@@ -302,7 +292,7 @@ projects:[
  delivered:[["Welcome", "E-goi sends the standard sequence without someone putting it together each time."]],
  tools:["E-goi","Marketing automation","Process mapping"]},
 
-{id:"commission",ch:"origin",name:"Commission &amp; Payment Scheduling",org:"Product Masters",when:"2020 – 2021",
+{id:"commission",ch:"record",name:"Commission &amp; Payment Scheduling",org:"Product Masters",when:"2020 – 2021",
  what:"At Product Masters, I calculated the sales team’s commission and scheduled payments each month.",
  setup:["I organised the commission calculation in a spreadsheet so I could repeat it each month.", "I used the same calculation to draw up the payment schedule rather than keeping a separate list."],
  delivered:[["Monthly", "I could use the same process again for the next payment cycle."]],
@@ -316,8 +306,8 @@ projects:[
 
 {id:"mirakl",ch:"integrate",name:"Mirakl → Insightly → Power BI",org:"Worten",when:"2022 – 2023",
  what:"At Worten, I designed and built the integration so the team could see a seller’s sales, ratings and onboarding status in one place.",
- setup:["I wrote Python clients for the Mirakl and Insightly REST APIs to sync sales, seller ratings and onboarding status.", "I ran the Python code inside Zapier so I could chain several calls in one step and set the timeouts myself.", "I combined the responses from two endpoints before writing to Insightly, rather than writing a partial record after the first response.", "I put the combined data in a Power BI dashboard for Account Managers and Business Developers."],
- delivered:[["CRM", "Seller sales, ratings and onboarding status were available together."], ["Power BI", "The team could use marketplace performance data to prioritise sellers."]],
+ setup:["I wrote Python clients for the Mirakl and Insightly REST APIs to sync sales, seller ratings and onboarding status.", "I ran the Python code inside Zapier so I could chain several calls in one step and set the timeouts myself.", "I combined the responses from two endpoints before writing to Insightly, rather than writing a partial record after the first response.", "I put the combined data in a Power BI dashboard for the teams who needed it."],
+ delivered:[["CRM","Sales, ratings and onboarding status were available together."],["Power BI","The teams using it could use performance data to prioritise follow-up."]],
  tools:["Python","Mirakl API","Insightly API","REST / JSON","Zapier","Power BI"]},
 
 {id:"cross-crm",ch:"integrate",name:"Cross-CRM Workflow Automation",org:"Worten",when:"2022 – 2023",
@@ -332,57 +322,57 @@ projects:[
  delivered:[["20<i>%</i>", "Improvement in clearance rates."], ["Reporting", "Management could follow discontinued stock and late deliveries."]],
  tools:["SQL","Enterprise data warehouse","Cohort analysis","Recurring reporting"]},
 
-{id:"leaflet",ch:"warehouse",name:"Leaflet Photo Distribution",org:"Worten",when:"2023 – 2024",
+{id:"leaflet",ch:"origin",name:"Leaflet Photo Distribution",org:"Worten",when:"2023 – 2024",
  what:"I wrote a Python tool to sort leaflet photos by business unit before print.",
  setup:["I took the rules people were using to sort the photos by hand and put them into the script.", "I used fixed rules so the tool could apply the same criteria each time."],
  delivered:[["Python", "The tool took over the manual sorting."]],
  tools:["Python","Rule-based classification","File processing"]},
 
-{id:"portalpro",ch:"number",name:"Management Performance Reporting",org:"PortalPRO",when:"2024 – 2025",
+{id:"portalpro",ch:"warehouse",name:"Management Performance Reporting",org:"PortalPRO",when:"2024 – 2025",
  what:"I led sales across real estate and condominium administration at PortalPRO and built the reports management used to follow performance.",
  setup:["I worked out which numbers management needed and set the reports up so they could compare periods.", "I trained the sales team on the process behind those numbers."],
  delivered:[["200<i>%</i>", "Revenue growth in the areas I managed."], ["1,000<i>+</i>", "Service sales delivered."]],
  tools:["Advanced Excel","Performance reporting","Account development"]},
 
-{id:"partner-integration",ch:"model",name:"Keeping a Partner’s Existing Integration",org:"Farfetch",when:"2026",
- what:"One partner at Farfetch changed its business model and wanted to avoid paying for a new integration.",
- setup:["I found out what they needed to activate new products and suggested keeping the integration they already had.", "I manage the automatic delivery of the weekly Looker extract used for product activation."],
- delivered:[["Weekly", "The partner gets the extract and instructions for activating new products."]],
- tools:["Looker","Marketplace integrations","Partner requirements"]},
+{id:"existing-integration",ch:"integrate",name:"Keeping an existing integration",org:"Farfetch",when:"2026",
+ what:"A change in business model would have meant paying for a replacement integration. I checked what the new process needed and proposed keeping the existing setup.",
+ setup:["I worked out what had to happen for new products to be activated.","I proposed using the existing integration rather than switching to a more expensive one.","I manage the automatic delivery of the weekly Looker extract used in product activation."],
+ delivered:[["Weekly","An extract to support new product activation without replacing the integration."]],
+ tools:["Looker","Requirements","Integration design"]},
 
-{id:"looker",ch:"model",name:"Looker Dashboards",org:"Farfetch",when:"2026",
- what:"I built dashboards in Looker to answer questions about boutique sales, stock and sell-through.",
- setup:["I set up dashboard views for the figures I follow in recurring partner reporting.", "I use them to compare performance across boutiques and reporting periods."],
- delivered:[["Looker", "Dashboards for following boutique performance."]],
+{id:"looker",ch:"warehouse",name:"Looker reporting dashboards",org:"Farfetch",when:"2026",
+ what:"I built dashboards to answer questions about sales, stock and sell-through.",
+ setup:["I set up views for the figures I follow in recurring reporting.","I use them to compare performance across businesses and reporting periods."],
+ delivered:[["Looker","Dashboards built around the figures people need to follow."]],
  tools:["Looker"]},
 
-{id:"boutique-app",ch:"model",name:"Boutique Performance Web App",org:"Farfetch",when:"2026",
- what:"I designed and built a web app so account managers could track KPIs and leave comments in one place.",
+{id:"boutique-app",ch:"model",name:"Performance tracking web app",org:"Farfetch",when:"2026",
+ what:"I designed and built a web app so users could track KPIs and leave comments in one place.",
  setup:["I built it with Apps Script and JavaScript and used LockService to handle edits made at the same time.", "I added weekly KPI snapshots and stored comments separately so a source refresh wouldn’t remove the history."],
- delivered:[["History", "The team could look back at previous KPIs and comments."], ["One tool", "Account managers could track performance and leave comments in the same place."]],
+ delivered:[["History","Users could look back at previous KPIs and comments."],["One tool","Performance tracking and comments in the same place."]],
  tools:["Google Apps Script","JavaScript","Chart.js","LockService","Google Sheets"]},
 
-{id:"briefing",ch:"model",name:"AI Partner Briefing Engine",org:"Farfetch",when:"2026",
- what:"I set up a workflow that gives account managers draft monthly emails for over 100 boutiques.",
- setup:["I wanted the full partner history included so older discussions wouldn’t get lost.","The workflow brings Looker figures together with the history, extracts the relevant context and prepares a draft email.","Account managers use the drafts as a starting point for their own emails."],
- delivered:[["100<i>+</i>","Boutiques covered each month."],["≈50<i>h</i>","Estimated preparation time saved per month."]],
+{id:"briefing",ch:"number",name:"Monthly briefing drafts",org:"Farfetch",when:"2026",
+ what:"I set up a workflow that gives people draft monthly briefing emails instead of having them start with a blank page.",
+ setup:["I wanted the full history included so older discussions wouldn’t get lost.","The workflow brings Looker figures together with the history, extracts the relevant context and prepares a draft email.","People use the draft as a starting point and decide what to send."],
+ delivered:[["100<i>+</i>","Businesses covered each month."],["≈50<i>h</i>","Estimated preparation time saved per month."]],
  tools:["Google Apps Script","Looker","Google Docs","Email drafts"]},
 
-{id:"confluence",ch:"model",name:"Confluence Reporting Pipeline",org:"Farfetch",when:"2026",
+{id:"confluence",ch:"origin",name:"Confluence Reporting Pipeline",org:"Farfetch",when:"2026",
  what:"I set up a workflow to update the monthly Confluence reports without rebuilding each page by hand.",
  setup:["I chose GitHub Actions because I couldn’t create a GCP project or run local authentication.","I connected the scheduled Apps Script export from Sheets to the Python workflow.","I defined how to group stores that share a Confluence page before the workflow updates it through the API."],
  delivered:[["Monthly","Shared reports update on a schedule."],["One page","The workflow can also be rerun for an individual page."]],
  tools:["Python","GitHub Actions","Google Apps Script","Confluence API","Google Sheets"]},
 
-{id:"tracker",ch:"model",name:"Partner Task Tracker &amp; Doc Sync",org:"Farfetch",when:"2026",
- what:"I designed and built a tracker for partner tasks and wrote a separate script to sync partner documents.",
- setup:["I added recurring reminders and subtasks and stored the data in Google Drive.", "The companion Apps Script writes updates from the tracker into the partner documents."],
- delivered:[["9", "Partner documents kept in sync."]],
+{id:"tracker",ch:"model",name:"Task tracker and document sync",org:"Farfetch",when:"2026",
+ what:"I designed and built a tracker for recurring tasks and wrote a script to keep nine related documents in sync.",
+ setup:["I added recurring reminders and subtasks and stored the task data in Google Drive.","The companion Apps Script writes updates from the tracker to the related documents."],
+ delivered:[["9","Documents kept in sync."]],
  tools:["Google Apps Script","HTML / JS / CSS","Google Drive","Google Docs API"]},
 
-{id:"partner-transition",ch:"model",name:"Partner Transition Tracker",org:"Farfetch",when:"2026",
- what:"I worked on a tracker for account managers to follow partners moving to a first-party (1P) model.",
- setup:["I defined what account managers needed to see and edit in the web app.","I tested it against the shared sheet and found that the headers weren’t always on the first row.","The Apps Script app reads columns by their headers and shows each partner’s transition status."],
+{id:"transition-tracker",ch:"model",name:"Commercial transition tracker",org:"Farfetch",when:"2026",
+ what:"I worked on a tracker for people following businesses moving to a first-party (1P) model.",
+ setup:["I defined what users needed to see and edit.","I tested against the source sheet and found that the headers weren’t always in the first row.","The Apps Script app reads columns by their header names and shows where each transition stands."],
  delivered:[["Tested","I tested the app against the source sheet."]],
  tools:["Google Apps Script","Google Sheets"]},
 
@@ -433,60 +423,51 @@ const P=DATA.profile;
 const pad=n=>String(n).padStart(2,"0");
 const chOf=id=>DATA.projects.filter(p=>p.ch===id);
 const getCh=id=>DATA.chapters.find(c=>c.id===id);
-const getPr=id=>DATA.projects.find(p=>p.id===id);
+const previousProjectIds={"partner-integration":"existing-integration","partner-transition":"transition-tracker"};
+const getPr=id=>DATA.projects.find(p=>p.id===(previousProjectIds[id]||id));
 
-$("#barnav").innerHTML =
-  DATA.chapters.map((c,i)=>`<a href="#/c/${c.id}" data-ch="${c.id}">${pad(i+1)}</a>`).join("")
-  + `<a href="#/toolkit" data-ch="toolkit">Toolkit</a>`;
 
-/* ---------- views ---------- */
+$("#barnav").innerHTML='<a href="#/" data-ch="about">About</a><a href="#/projects" data-ch="projects">Projects</a><a href="#/toolkit" data-ch="toolkit">Toolkit</a>';
+
+function projectIndex(){
+ return `
+ <section class="panel deep rv">
+   <div class="shead"><h2>Explore the projects</h2><span class="par">${DATA.projects.length} projects</span></div>
+   <nav class="idx" aria-label="Project categories">
+    ${DATA.chapters.map((c,i)=>`<a href="#/c/${c.id}">
+      <span class="n">(${pad(i+1)})</span><span class="t">${E(c.title)}<em>${E(c.era)}</em></span>
+      <span class="d">${E(c.lede)}</span><span class="c">${chOf(c.id).length} →</span></a>`).join("")}
+   </nav>
+ </section>`;
+}
 function home(){
  return `
  <section class="panel hero rv">
-   <div class="kick"><span class="lbl">Curriculum vitae &amp; project portfolio</span><span class="lbl">${E(P.location)} — 2026</span></div>
+   <div class="kick"><span class="lbl">About me &amp; projects</span><span class="lbl">${E(P.location)}</span></div>
    <div class="idcard">
      <img src="${PHOTO}" alt="${E(P.name)}">
      <div><h1 class="namemark">${E(P.name)}</h1><p class="rolemark">${E(P.discipline)}</p></div>
    </div>
    <p class="thesis">${E(P.thesis)}</p>
-   <p class="rolenow">${E(P.role)}</p>
    <div class="hero-foot">
      <div class="brief"><p>${E(P.intro)}</p><p>${E(P.intro2)}</p><p>${E(P.intro3)}</p></div>
      <div class="now">
-       <span class="lbl">Where things stand</span>
-       <ul>${P.now.map(n=>`<li>${n[0]}<em>${n[1]}</em></li>`).join("")}</ul>
+       <span class="lbl">What I can help with</span>
+       <ul><li>Build a simple tool when a spreadsheet is no longer enough.</li><li>Connect the systems you already use.</li><li>Automate a task you keep doing by hand.</li></ul>
+       <div class="hero-actions"><a class="pillbtn" href="#/projects">See the projects</a><a class="pillbtn" href="#/contact">Get in touch</a></div>
      </div>
    </div>
  </section>
-
- <section class="panel deep rv">
-   <div class="stats">
-     ${P.stats.map(s=>`<div><span class="num">${s[0]}</span><p>${s[1]}</p></div>`).join("")}
+ <section class="panel rv">
+   <div class="shead"><h2>How I work</h2><span class="par">From idea to something you can use</span></div>
+   <div class="steps">
+     <article class="step"><span class="sn">(01)</span><h3>Understand the work</h3><p>I start with how people do it today: where they lose time, what has to stay manual, and what would make a difference.</p></article>
+     <article class="step"><span class="sn">(02)</span><h3>Decide what to build</h3><p>I choose what to keep and what to change. In one integration, for example, I combined two API responses before saving so the tool wouldn’t write a partial record.</p></article>
+     <article class="step"><span class="sn">(03)</span><h3>Build it and try it</h3><p>I build, check what happens with real inputs and fix what gets in the way. A tool should be easier to use than the process it replaces.</p></article>
    </div>
  </section>
-
- <section class="panel deep rv">
-   <div class="shead"><h2>The path</h2><span class="par">(${pad(DATA.chapters.length)} chapters — ${DATA.projects.length} systems)</span></div>
-   <nav class="idx">
-     ${DATA.chapters.map((c,i)=>`
-       <a href="#/c/${c.id}">
-         <span class="n">(${pad(i+1)})</span>
-         <span class="t">${E(c.title)}<em>${E(c.era)}</em></span>
-         <span class="d">${E(c.lede)}</span>
-         <span class="c">${chOf(c.id).length} →</span>
-       </a>`).join("")}
-   </nav>
- </section>
-
- <section class="panel rv">
-   <div class="shead"><h2>Read it<br>however you like</h2><span class="par">(Two ways in)</span></div>
-   <nav class="plist">
-     <a href="#/c/origin"><span class="n">(01)</span><span><h3>Start at the beginning</h3><p>My roles and the projects I worked on, in order.</p></span><span class="go">In order</span></a>
-     <a href="#/toolkit"><span class="n">(02)</span><span><h3>Just show me the stack</h3><p>The tools I use, my education and languages.</p></span><span class="go">Toolkit</span></a>
-   </nav>
- </section>`;
+ ${projectIndex()}`;
 }
-
 function chapter(id){
  const c=getCh(id); if(!c) return home();
  const i=DATA.chapters.indexOf(c), prev=DATA.chapters[i-1], next=DATA.chapters[i+1];
@@ -501,16 +482,6 @@ function chapter(id){
      </div>
      <p class="chlede">${E(c.lede)}</p>
    </div>
- </section>
-
- <section class="panel deep rv">
-   <div class="shead"><h2>The role</h2><span class="par">(Where I was)</span></div>
-   ${c.roles.map(r=>`
-     <div class="rolebox">
-       <p class="rm">${E(r.when)} — ${E(r.org)}</p>
-       <h3>${E(r.title)}</h3>
-       <ul>${r.points.map(p=>`<li>${E(p)}</li>`).join("")}</ul>
-     </div>`).join("")}
  </section>
 
  ${list.length?`
@@ -541,15 +512,15 @@ function project(id){
    <div class="crumb"><a href="#/">Index</a><span>/</span><a href="#/c/${c.id}">${E(c.title)}</a><span>/</span><span>${pad(k+1)}</span></div>
    <h1 class="ptitle">${p.name}</h1>
    <div class="pmeta">
-     <span>Where — <b>${E(p.org)}</b></span>
+     
      <span>When — <b>${E(p.when)}</b></span>
-     <span>Chapter — <b>${E(c.title)}</b></span>
+     <span>Area — <b>${E(c.era)}</b></span>
    </div>
    <p class="pwhat">${E(p.what)}</p>
  </section>
 
  <section class="panel rv">
-   <div class="shead"><h2>How it was set up</h2><span class="par">(The build)</span></div>
+   <div class="shead"><h2>How I approached it</h2><span class="par">(The build)</span></div>
    <div class="steps">
      ${p.setup.map((s,n)=>`<div class="step"><span class="sn">(${pad(n+1)})</span><p>${s}</p></div>`).join("")}
    </div>
@@ -631,11 +602,12 @@ function route(){
  const q=(location.hash||"#/").replace(/^#\/?/,"").split("/");
  const a=q[0],b=q[1];
  let html,mark=null;
- if(a==="c"&&b){html=chapter(b);mark=b}
- else if(a==="p"&&b){const p=getPr(b);html=project(b);mark=p?p.ch:null}
+ if(a==="projects"){html=`<section class="panel rv"><h1 class="ptitle">Projects</h1><p class="pwhat">What I built, how I approached it and what it was used for.</p></section>${projectIndex()}`;mark="projects"}
+ else if(a==="c"&&b){html=chapter(b);mark="projects"}
+ else if(a==="p"&&b){const p=getPr(b);html=project(b);mark=p?"projects":null}
  else if(a==="toolkit"){html=toolkit();mark="toolkit"}
  else if(a==="contact"){html=contact()}
- else html=home();
+ else {html=home();mark="about"}
 
  const s=$("#stage");
  s.innerHTML=`<div class="enter">${html}</div>`;
