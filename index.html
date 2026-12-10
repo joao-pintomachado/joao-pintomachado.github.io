@@ -370,6 +370,16 @@ projects:[
  delivered:[["Looker","Dashboards built around the figures people need to follow."]],
  tools:["Looker"]},
 
+{id:"stock-monitoring",
+ ch:"model",
+ name:"Stock monitoring dashboard",
+ org:"Farfetch",
+ when:"2026",
+ what:"A team of around 50 people used a seasonal spreadsheet to check shop stock. They could only see the breakdown by brand for one shop at a time, so I built a dashboard that let them dig into the detail without rebuilding the sheet.",
+ setup:["I wrote BigQuery SQL to compare stock availability, assortment, intake and stock value with the same period a year earlier.","I built the app with Apps Script and JavaScript so users could go from a team view to an individual store, then to the brands within it.","I added weekly snapshots for trends, notes for follow-up, team-based access and checks to show how recent the data was."],
+ delivered:[["One dashboard","A shared view of stock across regions, with team, store and brand detail."],["Weekly","Saved snapshots to compare changes over time."]],
+ tools:["BigQuery SQL","Google Apps Script","JavaScript","HTML / CSS","Google Sheets"]},
+
 {id:"boutique-app",ch:"model",name:"Performance tracking web app",org:"Farfetch",when:"2026",
  what:"I designed and built a web app so users could track KPIs and leave comments in one place.",
  setup:["I built it with Apps Script and JavaScript and used LockService to handle edits made at the same time.", "I added weekly KPI snapshots and stored comments separately so a source refresh wouldn’t remove the history."],
@@ -457,7 +467,7 @@ const topics=[
  ["tools","I need a tool","I start with what people need to do in one place. Then I decide what the tool should let them change, what it should keep a record of, and what can stay as it is.",["model","record"]],
  ["integrate","Connect my systems","I work out which data belongs where, when it needs to move and what should happen when a call fails. In one integration I joined both API responses before saving so I didn’t write a partial record.",["integrate"]],
  ["automate","Automate a task","I look for the steps people repeat in the same way, automate those, and leave the decisions that need judgement to the person doing the work.",["origin"]],
- ["report","Make sense of my data","I start with the question someone needs to answer. Then I work back to the data, the calculations and a view they can actually use.",["warehouse","forward"]],
+ ["report","Make sense of my data","I start with the question someone needs to answer. Then I work back to the data, the calculations and a view they can actually use.",["warehouse","forward"],["stock-monitoring"]],
  ["ai","Could AI help?","I use code for the numbers. If AI can help with the repetitive part, like putting together a first draft, the person still gets to check it and decide what to do.",["number"]],
  ["all","All projects","Here’s everything in the portfolio. Open any example to see what I did, how I approached it and what it delivered.",[]]
 ].map(([id,label,reply,groups,ids=[]])=>({id,label,reply,groups,ids}));
