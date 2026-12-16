@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Pinto Machado · Tools, Integrations and Automation</title>
-<meta name="description" content="CV and project portfolio. Fifteen systems built inside commercial roles — what each one is, how it was set up, what it delivered.">
+<meta name="description" content="A portfolio of tools, integrations and automation projects. What I built, how it works, and what is in use or still a prototype.">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,17 +410,31 @@ projects:[
  delivered:[["Tested","I tested the app against the source sheet."]],
  tools:["Google Apps Script","Google Sheets"]},
 
-{id:"scoring",ch:"forward",name:"Store Location Scoring Engine",org:"Capstone · Porto Business School",when:"2026",
- what:"For my Porto Business School capstone, I designed and built a Python and SQL application to compare potential store locations in Portugal.",
- setup:["I used spatial joins to combine census, mapping and purchasing-power data, including INE BGRI, geoapi.pt and Overture Maps.","I used a weighted model and made its weights adjustable so a user could see how the assumptions affect the score."],
- delivered:[["Ranking","Locations can be compared on the same criteria."],["22","Historical stores used to test the scores against sales."]],
- tools:["Python","SQL","Spatial joins","INE BGRI","geoapi.pt","Overture Maps"]},
+{id:"scoring",ch:"forward",name:"Expansion Intelligence",org:"Capstone · Porto Business School",when:"2026",
+ what:"I built a tool to compare potential store locations and used actual store sales to set the weights for the scoring model.",
+ setup:["I built the app to combine location data and compare candidate sites on the same criteria.","I made the weights adjustable so a user can see how changes affect the comparison."],
+ delivered:[["Capstone prototype","A tool for comparing sites; not a validated forecast of future sales."]],
+ tools:["FastAPI","React","PostGIS","Leaflet"]},
 
-{id:"budget",ch:"forward",name:"Banking &amp; Budget Automation",org:"Personal",when:"Ongoing",
- what:"I built a personal tool to group transactions into a monthly budget.",
- setup:["I wrote code to read transaction data and used rules to assign categories.", "I put the totals into a monthly expense view so I could see them by category."],
- delivered:[["Monthly view", "Expenses grouped for my own budget."]],
- tools:["Python","Google Sheets"]}
+{"id":"budget","ch":"forward","name":"Pocket Ledger: personal finance tracker","org":"Personal project","when":"2026","what":"I built an Android and web app to keep spending, shared expenses and reimbursements in one place.","setup":["I designed the review flow so an incoming transaction or manual entry can be checked before being categorised.","I kept shared balances separate for each person instead of mixing debts between contacts.","I built the Android and web views around the same rules and added synchronisation."],"delivered":[["Private app","Android build and web deployment documented; no public release or payments initiated by the app."]],"tools":["Kotlin","Android","Web","Supabase"]},
+
+{"id":"agentix","ch":"number","name":"Agentix: account management assistant","org":"Internal prototype","when":"2026","what":"I built an AI assistant to help account managers decide what to follow up on and prepare a first draft.","setup":["I set up a workflow that turns recent operational changes into a short briefing.","The model suggests priorities and prepares follow-ups. The workflow checks dates, figures and supporting data before it shows the result.","I kept the decision with the account manager: review, edit or reject. The prototype does not send anything on its own."],"delivered":[["Internal test","The prototype generated a draft for review. Routine production use has not been established."]],"tools":["Google Apps Script","Gemini","Google Sheets","Google Docs"]},
+
+{"id":"workflow-builder","ch":"origin","name":"Workflow builder","org":"Independent project","when":"2026","what":"I built a visual way to connect work apps and automate a process without running a separate server.","setup":["I made an editor for assembling steps from a catalogue of triggers and actions.","I separated the rules for branches, loops and schedules from the Google Apps Script runner so I could test the workflow logic without calling live services.","The runner executes under each user’s account and the editor keeps a history of runs."],"delivered":[["Working prototype","Flows can be assembled and tested; no public rollout."]],"tools":["TypeScript","Google Apps Script","Workflow editor","Automated tests"]},
+
+{"id":"casa3d","ch":"model","name":"Casa3D: renovation planner","org":"Independent project","when":"2026","what":"I built a browser app that turns a floor plan into a 3D view people can use to plan renovation work.","setup":["I made a guided workflow to set the scale and trace walls, doors and rooms from the plan.","From that geometry the app builds a 3D view and lets the user plan work, materials and finishes.","I kept the core workflow local to the browser so it does not depend on a backend."],"delivered":[["Browser prototype","Guided tracing and 3D visualisation; not automatic plan recognition."]],"tools":["Browser storage","3D geometry","Automated tests"]},
+
+{"id":"virtual-tours","ch":"forward","name":"Virtual tour builder","org":"Independent project","when":"2026","what":"I built a pipeline to find suitable properties, check whether their photos would work for a tour, and turn them into interactive demos.","setup":["I separated finding candidate properties from checking image quality and coverage.","A Python builder turns organised photos and a layout into connected viewpoints with a map and navigation pins.","I checked navigation and packaging and kept the tour usable offline as a self-contained HTML file."],"delivered":[["Interactive demos","Prepared tours for prospective clients; no paying clients or sales claimed."]],"tools":["Python","JavaScript","WebGL 2","HTML"]},
+
+{"id":"video-pipeline","ch":"origin","name":"Video production pipeline","org":"Independent project","when":"2026","what":"I built a repeatable workflow that turns a structured episode outline into a video, subtitles and a thumbnail.","setup":["I added checks for required fields, repeated material and unsupported names or numbers before rendering.","The workflow generates narration locally and renders the visuals with a browser.","It produces the video, subtitle file and publishing metadata together."],"delivered":[["Working output","Generated episodes and previews; research remains separately reviewed."]],"tools":["Python","JSON","Kokoro","Playwright"]},
+
+{"id":"quote-to-invoice","ch":"integrate","name":"Quote-to-invoice workflow","org":"Technical exercise","when":"2026","what":"I built a demo to turn agreed pricing and usage into an invoice draft a person can review.","setup":["I mapped events from the quote and product usage into one place, then checked which pricing terms applied.","I built rules for partial periods and usage above the agreed limit and kept a record of what was approved.","I used a stable identifier so retries would not create another invoice. The accounting-system replies in the demo are simulated."],"delivered":[["Working demo","Practised the full flow without connecting to a live accounting system."]],"tools":["Webhooks","Pricing rules","Audit history","Test fixtures"]},
+
+{"id":"negotiation-simulator","ch":"number","name":"SPAR AI: negotiation simulator","org":"Independent prototype","when":"2026","what":"I built a voice-based prototype for practising negotiations with an AI counterpart.","setup":["I built the practice screen around a spoken exchange with the simulator.","I moved model and voice calls behind a server-side worker instead of putting service keys in the browser.","I used sign-in and roles to separate what learners and managers can access."],"delivered":[["Prototype","An independent practice tool, not a production training or enterprise SSO rollout."]],"tools":["Cloudflare Workers","Supabase Auth","Gemini","Murf"]},
+
+{"id":"catalog-images","ch":"origin","name":"Catalogue image matching","org":"Automation project","when":"2026","what":"I built one reusable workflow to find and match product images instead of maintaining a script per catalogue.","setup":["The workflow reads product identifiers from a spreadsheet and checks configured sources.","It checks product and variant matches before linking an image.","I added checkpoints so a batch can resume without repeating rows or overwriting results."],"delivered":[["Reusable workflow","Tested selected cases; no claim that it covers an entire catalogue."]],"tools":["Python","Spreadsheets","Validation","Checkpoints"]},
+
+{"id":"fm-observatory","ch":"model","name":"Football management analysis tool","org":"Personal project","when":"2026","what":"I built a local tool to bring team, player and opponent information into one view for a football management game.","setup":["I put the data in a format that can be compared across matches and saved views.","I built dashboards and exports for reviewing form and preparing for the next match.","I kept experimental features separate from the analysis workflow."],"delivered":[["Local app","An analysis tool for my own use; not a public release."]],"tools":["Local Windows app","Reporting","Data exports"]}
 ],
 
 toolkit:[
@@ -463,8 +477,8 @@ const getPr=id=>DATA.projects.find(p=>p.id===(previousProjectIds[id]||id));
 
 
 const topics=[
- ["start","Start here","Most projects start with a task people are tired of doing by hand or two tools that don’t talk. Here are a few ways I’ve tackled that.",[],["boutique-app","mirakl","confluence","briefing"]],
- ["tools","I need a tool","I start with what people need to do in one place. Then I decide what the tool should let them change, what it should keep a record of, and what can stay as it is.",["model","record"]],
+ ["start","Start here","Most projects start with a task people are tired of doing by hand or two tools that don’t talk. Here are a few ways I’ve tackled that.",[],["mirakl","stock-monitoring","workflow-builder","agentix"]],
+ ["tools","I need a tool","I start with what people need to do in one place. Then I decide what the tool should let them change, what it should keep a record of, and what can stay as it is.",["model","record"],["virtual-tours","budget"]],
  ["integrate","Connect my systems","I work out which data belongs where, when it needs to move and what should happen when a call fails. In one integration I joined both API responses before saving so I didn’t write a partial record.",["integrate"]],
  ["automate","Automate a task","I look for the steps people repeat in the same way, automate those, and leave the decisions that need judgement to the person doing the work.",["origin"]],
  ["report","Make sense of my data","I start with the question someone needs to answer. Then I work back to the data, the calculations and a view they can actually use.",["warehouse","forward"],["stock-monitoring"]],
