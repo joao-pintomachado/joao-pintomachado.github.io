@@ -3,564 +3,671 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>João Pinto Machado · Tools, Integrations and Automation</title>
-<meta name="description" content="A portfolio of tools, integrations and automation projects. What I built, how it works, and what is in use or still a prototype.">
+<title>João Pinto Machado · Automation, integrations and internal tools</title>
+<meta name="description" content="João Pinto Machado, Porto. I build tools that cut manual work and connect systems that don’t talk to each other. Projects, experience and CV.">
+<link rel="canonical" href="https://joao-pintomachado.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://joao-pintomachado.github.io/">
+<meta property="og:title" content="João Pinto Machado · Automation, integrations and internal tools">
+<meta property="og:description" content="I build tools that cut manual work and connect systems that don’t talk to each other. Porto, open to remote work.">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E1313">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0E1313;
   --panel:#151A19;
-  --panel-2:#222423;
-  --line:rgba(240,238,232,.13);
-  --line-2:rgba(240,238,232,.07);
-  --white:#F2F0EA;
-  --mute:#8E948F;
-  --dim:#666B67;
+  --card:#1D2221;
+  --text:#F2F0EA;
+  --mute:#A9AEA9;
+  --line:rgba(242,240,234,.14);
+  --line-2:rgba(242,240,234,.28);
+  --live:#9FD3A9;
+  --test:#E8C47E;
   --serif:"Bodoni Moda",Didot,"Times New Roman",serif;
-  --sans:"Archivo",Helvetica,system-ui,sans-serif;
-  --pad:clamp(20px,4.4vw,64px);
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --pad:clamp(18px,4vw,56px);
+  --max:1160px;
+  --r:16px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+a{color:inherit;text-underline-offset:4px}
 img{display:block;max-width:100%}
-:focus-visible{outline:1px solid var(--white);outline-offset:4px}
-.skip{position:absolute;left:-9999px;background:var(--white);color:var(--bg);padding:10px 16px;z-index:99}
-.skip:focus{left:0;top:0}
+h1,h2,h3,h4{margin:0;font-weight:500}
+p,dl,dd{margin:0}
+ul,ol{margin:0;padding:0}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;z-index:100;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:500;text-decoration:none}
+.skip:focus{top:8px}
 
-/* ---------- typography primitives ---------- */
-.lbl{font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-.par{font-family:var(--serif);font-style:italic;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.dsp{font-family:var(--serif);font-weight:400;line-height:.92;letter-spacing:-.005em}
-h1,h2,h3{margin:0;font-weight:400}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--text);font:500 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--text)}
+.btn-primary{background:var(--text);border-color:var(--text);color:var(--bg)}
+.btn-primary:hover{background:#D9E8DB;border-color:#D9E8DB}
+.linkbtn{min-height:44px;padding:10px 0;border:0;background:none;color:var(--text);font:500 15px/1.2 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.linkbtn:hover{text-decoration-thickness:2px}
 
-/* ---------- chrome ---------- */
-.bar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(14,19,19,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
-.bar-in{display:flex;align-items:center;gap:16px;padding:0 var(--pad);height:58px}
-.logo{font-family:var(--serif);font-size:17px;letter-spacing:.16em;text-transform:uppercase}
-.barnav{margin-left:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
-.barnav::-webkit-scrollbar{display:none}
-.barnav a{padding:6px 10px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);white-space:nowrap;transition:color .3s}
-.barnav a:hover,.barnav a.on{color:var(--white)}
-.pillbtn{border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;transition:.35s;white-space:nowrap}
-.pillbtn:hover{background:var(--white);color:var(--bg);border-color:var(--white)}
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:rgba(14,19,19,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:68px;display:flex;align-items:center;gap:16px}
+.logo{font-family:var(--serif);font-size:19px;letter-spacing:.14em;text-decoration:none;padding:8px 0}
+.barnav{display:flex;gap:2px;margin-left:auto}
+.barnav a{padding:10px 12px;border-radius:8px;color:var(--mute);font-size:15px;text-decoration:none}
+.barnav a:hover{color:var(--text)}
 
-/* ---------- stage ---------- */
-.stage{padding:58px 0 0}
-.panel{background:var(--panel);border-radius:clamp(10px,1.6vw,20px);margin:14px var(--pad);padding:clamp(26px,5vw,72px) clamp(22px,5vw,72px);position:relative;overflow:hidden}
-.panel.deep{background:var(--panel-2)}
-.panel.flush{padding:0}
-.enter{animation:fade .5s ease both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(22px)}
-.rv.in{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.16,.8,.3,1),transform 1s cubic-bezier(.16,.8,.3,1)}
+/* ---------- layout ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.section-head{display:grid;gap:12px;max-width:64ch;margin-bottom:clamp(28px,4vw,44px)}
+.section-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.6vw,3rem);line-height:1.05;letter-spacing:-.01em}
+.section-head p{color:var(--mute);font-size:17px}
+.label{font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 
 /* ---------- hero ---------- */
-.hero .kick{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line-2);padding-bottom:16px;margin-bottom:clamp(20px,3.4vw,32px)}
-.idcard{display:flex;align-items:center;gap:16px;margin-bottom:clamp(22px,4vw,42px)}
-.idcard img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05);flex:none}
-.namemark{font-family:var(--serif);font-weight:400;font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.1;letter-spacing:.1em;text-transform:uppercase;margin:0}
-.rolemark{margin:6px 0 0;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-.rolenow{margin:22px 0 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);max-width:46ch;line-height:1.7}
-.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.step h3{margin:0 0 8px;font-size:1.04rem;color:var(--white)}
-.thesis{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6.6vw,4.9rem);line-height:.98;letter-spacing:-.015em;text-transform:uppercase;max-width:19ch;margin:0}
-.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,40%);gap:clamp(20px,4vw,50px);align-items:start;margin-top:clamp(26px,4.6vw,50px);border-top:1px solid var(--line-2);padding-top:24px}
-.hero-foot p{margin:0;color:var(--mute);font-size:13.5px;max-width:56ch}
-.brief{display:grid;gap:14px}
-.brief p:first-child{color:var(--white);font-size:14.5px}
-.now ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:13px}
-.now li{font-size:13px;color:var(--white);padding-left:18px;position:relative;line-height:1.45}
-.now li::before{content:"—";position:absolute;left:0;color:var(--dim)}
-.now li em{font-style:normal;display:block;color:var(--dim);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:clamp(20px,3.4vw,40px)}
-.stats .num{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:.95;display:block;letter-spacing:-.02em}
-.stats p{margin:10px 0 0;font-size:11.5px;color:var(--mute);max-width:22ch;line-height:1.45}
+.hero{padding-block:clamp(44px,7vw,96px) clamp(56px,8vw,96px)}
+.id{display:flex;align-items:center;gap:16px;margin-bottom:clamp(28px,5vw,52px)}
+.id img{width:68px;height:68px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05);flex:none}
+.id h1{font-size:20px;font-weight:600;line-height:1.3}
+.id p{color:var(--mute);font-size:15px}
+.title{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,7.4vw,5.6rem);line-height:1;letter-spacing:-.02em;max-width:15ch}
+.lead{max-width:58ch;margin-top:clamp(22px,3vw,30px);font-size:clamp(1.08rem,2vw,1.28rem);line-height:1.55}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;color:var(--mute);font-size:15px}
+.facts li{position:relative}
+.facts li+li::before{content:"";position:absolute;left:-16px;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(28px,4vw,40px)}
+.textlinks{display:flex;gap:18px;margin-left:8px}
+.textlinks a{padding:10px 2px;color:var(--mute);font-size:15px}
+.textlinks a:hover{color:var(--text)}
 
-/* ---------- section head ---------- */
-.shead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,4vw,44px)}
-.shead h2{font-family:var(--serif);font-size:clamp(1.6rem,4.4vw,3rem);line-height:1;text-transform:uppercase;letter-spacing:-.005em}
+/* ---------- status ---------- */
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--text);white-space:nowrap}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.status[data-tone="live"]{color:var(--live)}
+.status[data-tone="test"]{color:var(--test)}
+.status[data-tone="own"]{color:var(--mute)}
 
-/* ---------- chapter index ---------- */
-.idx{border-top:1px solid var(--line-2)}
-.idx a{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1.25fr) 70px;gap:clamp(12px,2.4vw,32px);align-items:center;padding:clamp(16px,2.4vw,26px) 0;border-bottom:1px solid var(--line-2);transition:padding .45s cubic-bezier(.16,.8,.3,1),background .45s}
-.idx a:hover{padding-left:16px;padding-right:16px;background:rgba(240,238,232,.028)}
-.idx .n{font-family:var(--serif);font-size:12px;color:var(--dim);letter-spacing:.1em}
-.idx .t{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.75rem);line-height:1.1;text-transform:uppercase}
-.idx .t em{display:block;font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--dim);margin-top:8px}
-.idx .d{color:var(--mute);font-size:13px;max-width:52ch}
-.idx .c{text-align:right;font-family:var(--serif);font-size:11px;color:var(--dim);letter-spacing:.08em}
+/* ---------- featured cases ---------- */
+.featured{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case{display:flex;flex-direction:column;gap:20px;padding:clamp(22px,2.4vw,30px);background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.case h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.4vw,1.85rem);line-height:1.1;margin-top:8px}
+.case .meta{margin-top:6px;color:var(--mute);font-size:15px}
+.case dl{display:grid;gap:16px}
+.case dt{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.case dd{margin-top:4px;font-size:16px;line-height:1.55}
+.case-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:14px;border-top:1px solid var(--line)}
 
-/* ---------- chapter view ---------- */
-.chlede{font-family:var(--serif);font-size:clamp(1.15rem,2.7vw,1.85rem);line-height:1.32;max-width:26ch}
-.chgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start}
-.rolebox{border-top:1px solid var(--line);padding-top:18px;margin-bottom:26px}
-.rolebox h3{font-family:var(--serif);font-size:1.15rem;line-height:1.2;margin-bottom:5px}
-.rolebox .rm{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
-.rolebox ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
-.rolebox li{color:var(--mute);font-size:13.5px;padding-left:20px;position:relative}
-.rolebox li::before{content:"—";position:absolute;left:0;color:var(--dim)}
+/* ---------- experience ---------- */
+.roles{list-style:none;border-top:1px solid var(--line)}
+.role-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 36px;padding:26px 0;border-bottom:1px solid var(--line)}
+.when{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums;padding-top:4px}
+.role-row h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.35rem,2.4vw,1.6rem);line-height:1.15}
+.role-row .role{margin-top:4px;font-weight:500}
+.role-row .text{margin-top:8px;max-width:70ch;color:var(--mute)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:44px;padding:10px 16px;border:1px solid var(--line-2);border-radius:999px;background:none;color:var(--text);font:400 14.5px/1.2 var(--sans);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--text);background:rgba(242,240,234,.04)}
+.cv-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(40px,6vw,64px)}
+.cv-facts h3{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cv-facts ul{list-style:none;display:grid;gap:14px}
+.cv-facts li{font-size:15.5px;line-height:1.5}
+.cv-facts li span{display:block;color:var(--mute);font-size:14.5px}
+.skills li b{display:block;font-weight:500}
+.cv-facts a{display:inline-block;padding:6px 0}
 
-/* project list */
-.plist{border-top:1px solid var(--line-2)}
-.plist a{display:grid;grid-template-columns:44px 1fr auto;gap:clamp(12px,2.4vw,26px);align-items:center;padding:clamp(15px,2.2vw,22px) 0;border-bottom:1px solid var(--line-2);transition:padding .45s cubic-bezier(.16,.8,.3,1),background .45s}
-.plist a:hover{padding-left:14px;padding-right:14px;background:rgba(240,238,232,.028)}
-.plist .n{font-family:var(--serif);font-size:11px;color:var(--dim)}
-.plist h3{font-family:var(--serif);font-size:clamp(1rem,2.1vw,1.35rem);line-height:1.18}
-.plist p{margin:6px 0 0;color:var(--mute);font-size:12.5px;max-width:62ch}
-.plist .go{font-family:var(--serif);font-style:italic;font-size:11px;color:var(--dim);letter-spacing:.1em;white-space:nowrap}
-.plist a:hover .go{color:var(--white)}
+/* ---------- project library ---------- */
+.group{margin-top:clamp(36px,5vw,56px)}
+.group:first-of-type{margin-top:0}
+.group h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.6vw,1.75rem);line-height:1.15}
+.group > p{margin-top:6px;max-width:64ch;color:var(--mute)}
+.rows{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 190px;gap:6px 28px;align-items:baseline;padding:18px 10px;border-bottom:1px solid var(--line);transition:background .2s}
+.row:hover{background:rgba(242,240,234,.04)}
+.row h4{font-size:17px;font-weight:500;line-height:1.3}
+.row h4 button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row h4 button::after{content:"";position:absolute;inset:0}
+.row .meta{margin-top:2px;color:var(--mute);font-size:14.5px}
+.row .sum{color:var(--mute);font-size:15px;line-height:1.5}
+.row .status{justify-self:end}
 
-/* ---------- project view ---------- */
-.crumb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:clamp(20px,4vw,40px)}
-.crumb a{color:var(--mute)}
-.crumb a:hover{color:var(--white)}
-.ptitle{font-family:var(--serif);font-size:clamp(1.9rem,6.2vw,4.4rem);line-height:.98;text-transform:uppercase;letter-spacing:-.012em;max-width:15ch}
-.pmeta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(20px,3.4vw,34px);padding-top:18px;border-top:1px solid var(--line-2);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-.pmeta b{color:var(--white);font-weight:400}
-.pwhat{font-family:var(--serif);font-size:clamp(1.05rem,2.3vw,1.6rem);line-height:1.42;max-width:34ch;margin-top:clamp(24px,4vw,44px)}
+/* ---------- contact ---------- */
+.contact .section-head{margin-bottom:0}
+.contact .mail{margin-top:18px;font-size:17px}
+.contact .mail a{display:inline-block;padding:8px 0}
 
-/* setup steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
-.step{background:var(--panel-2);padding:clamp(18px,2.4vw,26px)}
-.step .sn{font-family:var(--serif);font-size:11px;color:var(--dim);letter-spacing:.1em;display:block;margin-bottom:14px}
-.step p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.55}
-.step p b{color:var(--white);font-weight:400}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:40px;color:var(--mute);font-size:14px}
 
-/* delivered numerals */
-.deliv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(26px,4.5vw,54px) clamp(20px,4vw,40px)}
-.deliv > div:nth-child(2n){padding-top:clamp(14px,3vw,42px)}
-.deliv > div:nth-child(3n){padding-top:clamp(20px,4.4vw,64px)}
-.deliv .num{font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,7vw,5rem);line-height:.9;letter-spacing:-.02em;display:block}
-.deliv .num i{font-size:.42em;font-style:italic;letter-spacing:0;margin-left:.12em;vertical-align:baseline}
-.deliv p{margin:14px 0 0;font-size:12.5px;color:var(--mute);max-width:24ch;line-height:1.5}
-
-.tools{display:flex;flex-wrap:wrap;gap:8px}
-.tools span{border:1px solid var(--line-2);border-radius:100px;padding:7px 14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:12px;overflow:hidden;margin:0 var(--pad) 14px}
-.pager a{background:var(--panel);padding:clamp(18px,2.6vw,30px);transition:background .4s}
-.pager a:hover{background:var(--panel-2)}
-.pager em{font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:9px}
-.pager b{font-family:var(--serif);font-weight:400;font-size:clamp(.95rem,1.9vw,1.25rem);line-height:1.15;display:block}
-.pager a:last-child{text-align:right}
-
-/* ---------- toolkit / contact ---------- */
-.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(22px,3.4vw,44px)}
-.tk h4{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line-2);font-weight:400}
-.tk ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.tk li{font-size:13px;color:var(--mute)}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(22px,3.4vw,44px)}
-.edu h3{font-family:var(--serif);font-size:1.15rem;line-height:1.22;margin-bottom:8px}
-.edu .w{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
-.edu p{color:var(--mute);font-size:13px;margin:8px 0 0}
-.cbig{font-family:var(--serif);font-size:clamp(2rem,7.4vw,5.2rem);line-height:.98;text-transform:uppercase;letter-spacing:-.015em}
-.clist{border-top:1px solid var(--line-2);margin-top:clamp(28px,4.4vw,48px)}
-.clist a,.clist span{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;color:var(--mute);transition:padding .4s,color .4s}
-.clist a:hover{padding-left:12px;color:var(--white)}
-.clist em{font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-
-footer{padding:26px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line-2);margin-top:14px}
+/* ---------- project panel ---------- */
+dialog.panel{width:min(700px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border:0;border-left:1px solid var(--line);background:var(--panel);color:var(--text)}
+dialog.panel::backdrop{background:rgba(4,7,7,.7)}
+dialog.panel[open]{animation:slide .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes slide{from{transform:translateX(32px);opacity:0}}
+.dlg{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(20px,4vw,48px) 56px}
+.dlg-top{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;padding:14px 0;background:var(--panel)}
+.d-head h2{margin-top:10px;font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.6vw,2.6rem);line-height:1.08;letter-spacing:-.01em}
+.d-head h2:focus{outline:none}
+.d-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px;color:var(--mute);font-size:15px}
+.d-what{margin-top:22px;font-size:18px;line-height:1.55}
+.d-sec{margin-top:34px}
+.d-sec h3{margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.d-sec > p{font-size:17px;line-height:1.6}
+.flow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.flow li{display:flex;align-items:center;gap:10px}
+.flow li span{padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);font-size:15px;line-height:1.35}
+.flow li:not(:last-child)::after{content:"→" / "";color:var(--mute)}
+.d-steps{display:grid;gap:10px;padding-left:22px}
+.d-steps li{padding-left:4px;line-height:1.6}
+.d-steps li::marker{color:var(--mute);font-variant-numeric:tabular-nums}
+.decision{padding:18px 20px;border-left:2px solid var(--live);border-radius:0 10px 10px 0;background:var(--card)}
+.results{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.results li{padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.results strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15}
+.results span{display:block;margin-top:4px;color:var(--mute);font-size:15px;line-height:1.45}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:14px}
 
 /* ---------- responsive ---------- */
-@media (max-width:880px){
-  .hero-foot{grid-template-columns:1fr;gap:22px}
-  .idcard{gap:13px}
-  .stats{gap:24px}
-  .chgrid{grid-template-columns:1fr}
-  .idx a{grid-template-columns:34px 1fr;row-gap:10px}
-  .idx .d{grid-column:2}
-  .idx .c{display:none}
-  .plist a{grid-template-columns:28px 1fr}
-  .plist .go{display:none}
-  .deliv > div{padding-top:0!important}
-  .pager{grid-template-columns:1fr}
-  .pager a:last-child{text-align:left}
+@media (max-width:1000px){
+  .featured{grid-template-columns:1fr}
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row .sum{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:760px){
+  .role-row{grid-template-columns:1fr}
+  .cv-facts{grid-template-columns:1fr}
+  .flow{flex-direction:column;align-items:flex-start}
+  .flow li{flex-direction:column;align-items:flex-start}
+  .flow li:not(:last-child)::after{content:"↓" / "";padding-left:14px}
+}
+@media (max-width:640px){
+  .barnav{display:none}
+  .bar-in{justify-content:space-between}
+  .textlinks{margin-left:0}
+  .facts{flex-direction:column;gap:6px}
+  .facts li+li::before{display:none}
+  .row{grid-template-columns:1fr;padding:16px 4px}
+  .row .sum{grid-row:auto}
+  .row .status{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
-  .rv{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media print{
-  .bar,.pager{display:none}
+  .bar,.skip,.actions,.linkbtn,.chips,dialog{display:none!important}
   body{background:#fff;color:#000}
-  .panel{background:#fff;margin:0;padding:16px 0;border-bottom:1px solid #ddd;border-radius:0}
-  .step,.panel.deep{background:#fff}
-  .rv{opacity:1;transform:none}
-  .step p,.deliv p,.idx .d,.rolebox li,.tk li{color:#333}
+  .case,.row{background:#fff;border-color:#bbb}
+  .lead,.case dd,.row .sum,.role-row .text,.cv-facts li span,.facts{color:#333}
 }
-
-#about,#projects,#how-i-work,#toolkit,#contact,.case{scroll-margin-top:78px}
-.one-intro{max-width:60ch;color:var(--mute);font-size:clamp(1rem,2vw,1.14rem);margin:18px 0 0}
-.hero-actions{margin-top:24px}.pillbtn.primary{background:var(--white);color:var(--bg)}.pillbtn.primary:hover{background:#d6e5d7}
-.topic-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.topic{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:100px;padding:8px 14px;min-height:44px;background:transparent;color:var(--white);cursor:pointer}
-.topic:hover{border-color:var(--white)}.topic[aria-pressed="true"]{background:var(--white);color:var(--bg);border-color:var(--white)}
-.topic-answer{font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.46rem);line-height:1.45;max-width:58ch;min-height:2.9em;margin:12px 0 22px}
-.case-count{margin:0 0 10px}.case-list{display:grid;gap:8px}
-.case{border-radius:12px;border:1px solid var(--line);background:var(--panel);overflow:hidden}.case[hidden]{display:none}
-.case summary,.tool-expander summary{cursor:pointer;list-style:none}.case summary::-webkit-details-marker,.tool-expander summary::-webkit-details-marker{display:none}
-.case summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(15px,3vw,25px)}
-.case summary:focus-visible,.tool-expander summary:focus-visible{outline-offset:-3px}.case summary:hover{background:rgba(255,255,255,.038)}
-.case-text{display:grid;gap:4px;min-width:0}.case-text strong{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.45rem);font-weight:500;line-height:1.2}
-.case-tag{color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.14em}.case-intro{font-size:13px;color:var(--mute);max-width:69ch}
-.case-open{font-size:20px;align-self:start;line-height:1.2}.case-open::before{content:"＋"}.case[open] .case-open::before{content:"−"}
-.case-body{padding:0 clamp(15px,3vw,25px) clamp(15px,3vw,25px);border-top:1px solid var(--line-2)}.case-body h3{margin:18px 0 7px;font-size:14px}
-.case-steps{margin:0;padding-left:22px;color:var(--mute);font-size:13.5px}.case-steps li+li{margin-top:5px}
-.case-results{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.case-results li{border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;flex:1 1 152px}.case-results li strong{display:block;font-size:14px}.case-results li span{color:var(--mute);font-size:12px}
-.case-foot{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center;margin-top:18px}.case-foot>a{text-decoration:underline;text-underline-offset:3px;font-size:12px}
-.tool-expander{padding-top:18px;margin-top:22px;border-top:1px solid var(--line)}.tool-expander summary{text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px}.tool-expander .tk,.tool-expander .edu,.languages{margin-top:20px}
-@media(max-width:550px){.hero-actions{gap:7px}.topic{font-size:12px;padding:8px 11px}.one-intro{margin-top:14px}.barnav a{font-size:8px;letter-spacing:.06em;padding:8px 5px}}
-@media print{.topic-list,.hero-actions{display:none}.case{border-color:#ccc;background:#fff}.case-intro,.case-steps,.case-results li span{color:#333}}
-
 </style>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
   <div class="bar-in">
-    <a class="logo" href="#/">JPM</a>
-    <nav class="barnav" id="barnav"></nav>
-    <a class="pillbtn" href="#/contact">Contact</a>
+    <a class="logo" href="#top"><span aria-hidden="true">JPM</span><span class="vh">João Pinto Machado, back to top</span></a>
+    <nav class="barnav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" id="bar-cv" href="https://docs.google.com/document/d/1tZrWEBv-pSdSBSpfRUWZhY-EiYZSMNBEaw1dJXnI6F4/export?format=pdf" target="_blank" rel="noopener">Download CV<span class="vh"> (PDF, opens in a new tab)</span></a>
   </div>
 </header>
 
-<div class="stage" id="stage" tabindex="-1"></div>
+<main id="main" tabindex="-1"></main>
+
+<noscript>
+  <div class="wrap section">
+    <p>This page needs JavaScript to show my projects. You can still <a href="https://docs.google.com/document/d/1tZrWEBv-pSdSBSpfRUWZhY-EiYZSMNBEaw1dJXnI6F4/export?format=pdf">download my CV (PDF)</a> or email me at <a href="mailto:joao.pintomachado@gmail.com">joao.pintomachado@gmail.com</a>.</p>
+  </div>
+</noscript>
 
 <footer>
-  <span>João Pinto Machado — Porto, Portugal</span>
-  <span>Tools · Integrations · Automation</span>
+  <div class="wrap">
+    <span>João Pinto Machado · Porto, Portugal</span>
+    <span>Automation, integrations and internal tools</span>
+  </div>
 </footer>
+
+<dialog class="panel" id="project" aria-labelledby="project-title">
+  <div class="dlg" id="project-scroll">
+    <div class="dlg-top"><button type="button" class="btn" data-close>Close</button></div>
+    <div id="project-body"></div>
+  </div>
+</dialog>
 
 <script>
 /* ===========================================================
    ALL CONTENT IS IN `DATA`. Nothing below it needs editing.
-   Each project has exactly three beats:
-     what     — one sentence
-     setup    — 3–5 steps, how it was built
-     delivered— 2–3 results, each a figure + a caption
+
+   To update the CV: edit the Google Doc. The site always links
+   to its latest PDF export (profile.cvUrl).
+
+   Each project:
+     what      one sentence, shown in the library
+     setup     what I did, step by step
+     delivered results, each [headline, caption]
+     status    Delivered / Runs monthly / In use / Prototype ...
+     type      integrate / tools / automate / report / ai
+     own       true for independent and study projects
+   Featured projects also have problem, built, result,
+   decision and flow.
    =========================================================== */
 const DATA = {
 
 profile:{
-  "name": "João Pinto Machado",
-  "discipline": "Tools · Integrations · Automation",
-  "thesis": "I build tools that make people’s work easier.",
-  "intro": "Tell me what takes too long, what keeps breaking, or what your tools won’t let you do. I’ll work out what needs to change and build it.",
-  "intro2": "Sometimes that means connecting two systems so nobody has to copy the same data twice. Sometimes it’s a web app that replaces a shared spreadsheet, or a script that takes a monthly task off someone’s hands.",
-  "intro3": "I design the solution, build it and test it against the real workflow. What I enjoy most is taking a problem that starts with “there must be a better way” and leaving people with something they can actually use.",
-  "location": "Porto, Portugal",
-  "email": "joao.pintomachado@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/joao-pinto-machado/",
-  "cvUrl": "",
-  "availability": "If you have a process that takes too much manual work, tools that don’t talk to each other, or an idea you’d like to try, tell me where you’re stuck. I’m based in Porto and open to remote work."
+  name:"João Pinto Machado",
+  title:"Automation, integrations and internal tools",
+  lead:"I build tools that cut manual work and connect systems that don’t talk to each other. I start with the people who do the work, design the flow and test the solution with real data.",
+  facts:["Account Manager, Merchant Brand Operations at Farfetch","Executive Master in Business Analytics & AI, Porto Business School"],
+  location:"Porto, Portugal · open to remote work",
+  email:"joao.pintomachado@gmail.com",
+  linkedin:"https://www.linkedin.com/in/joao-pinto-machado/",
+  cvUrl:"https://docs.google.com/document/d/1tZrWEBv-pSdSBSpfRUWZhY-EiYZSMNBEaw1dJXnI6F4/export?format=pdf",
+  contact:"Designing solutions and getting them running is the work I want to do full-time. I live in Porto and I’m open to remote work. If you’re hiring for automation, integrations or internal tools, I’d be glad to talk."
 },
 
-chapters:[
-  {
-    "id": "model",
-    "era": "Internal tools",
-    "title": "Give people one place to work",
-    "lede": "I build web apps for work that’s hard to manage in shared files: checking progress, making updates and keeping a history."
-  },
-  {
-    "id": "integrate",
-    "era": "APIs and data",
-    "title": "Connect systems that don’t talk",
-    "lede": "I work out what each system needs to know, then decide when to read, combine and write the data."
-  },
-  {
-    "id": "origin",
-    "era": "Recurring work",
-    "title": "Take repetitive work off people’s hands",
-    "lede": "I automate the steps that always follow the same rules and leave the decisions that need judgement to people."
-  },
-  {
-    "id": "record",
-    "era": "Workflows and records",
-    "title": "Build a process people can follow",
-    "lede": "I define the records, steps and rules first, so the tool fits the work."
-  },
-  {
-    "id": "warehouse",
-    "era": "Reporting and analysis",
-    "title": "Make data useful",
-    "lede": "I build dashboards and reports around the questions people need to answer, with figures they can compare over time."
-  },
-  {
-    "id": "number",
-    "era": "Applied AI",
-    "title": "Use AI where it helps",
-    "lede": "I use code for the numbers and let the model help with the draft. The person using it still decides what to send."
-  },
-  {
-    "id": "forward",
-    "era": "Study and personal builds",
-    "title": "Build something to test an idea",
-    "lede": "I build and test ideas outside my day-to-day work too, from a location scoring app to a personal budgeting tool."
-  }
+featured:{
+  title:"Start with these three",
+  intro:"An integration, an internal tool and an AI workflow. Each card shows the problem, what I built and where it stands. Open one for the flow and the decisions behind it.",
+  ids:["mirakl","stock-monitoring","briefing"]
+},
+
+groups:[
+  {id:"integrate",title:"Integrations and APIs",label:"Integration",lede:"I work out what each system needs to know, then decide when to read, combine and write the data."},
+  {id:"tools",title:"Internal tools and workflows",label:"Internal tool",lede:"Web apps and CRM setups for work that’s hard to manage in shared files."},
+  {id:"automate",title:"Automation",label:"Automation",lede:"I automate the steps that always follow the same rules and leave the decisions that need judgement to people."},
+  {id:"report",title:"Reporting and analysis",label:"Reporting",lede:"Dashboards and reports built around the questions people need to answer."},
+  {id:"ai",title:"Applied AI",label:"Applied AI",lede:"Code handles the numbers, the model helps with the draft and a person decides what to send."}
 ],
+ownGroup:{id:"own",title:"Independent and study projects",lede:"Things I built outside my job to test an idea or learn a tool. Each one says whether it’s a prototype, a demo or for my own use."},
+
+experience:[
+  {org:"Farfetch",role:"Account Manager, Merchant Brand Operations",when:"Jan 2026 – present",
+   text:"Besides account management, I built a stock dashboard for about 50 managers, a Confluence reporting pipeline and an AI workflow that drafts monthly briefings.",
+   projects:["stock-monitoring","briefing","retail-sourcing","confluence","boutique-app","tracker","transition-tracker","looker","existing-integration"]},
+  {org:"PortalPRO",role:"Senior Sales Manager",when:"Sep 2024 – Dec 2025",
+   text:"I led sales in real estate and condominium management, built the recurring reports management used and trained the sales team on the process. I grew revenue by 200% and sold more than 1,000 services.",
+   projects:["portalpro"]},
+  {org:"Worten",role:"Project Manager and Iberian Business Developer",when:"May 2022 – Aug 2024",
+   text:"I designed and built the Mirakl–Insightly integration, automated CRM workflows for Sales and Onboarding and used SQL to target discontinued stock.",
+   projects:["mirakl","cross-crm","clearance","leaflet"]},
+  {org:"Dott.pt",role:"Inside Sales Manager",when:"Apr 2021 – Apr 2022",
+   text:"I set up Insightly from scratch: data model, permissions and sales process. I connected it to other tools with Zapier and APIs.",
+   projects:["insightly-crm"]}
+],
+
+education:[
+  {title:"Executive Master in Business Analytics & Artificial Intelligence",note:"Porto Business School · 2026 · 17/20",link:["View diploma","https://certificates.pbs.up.pt/e3f5a08a-d3da-4674-9675-0f28547894f0"]},
+  {title:"GenAI & Responsible AI Certificate",note:"Porto Business School · 2026",link:["View certificate","https://certificates.pbs.up.pt/4060fc92-37b2-4185-ae6d-f9c31eec394d"]},
+  {title:"Bachelor’s in Business Administration and Management",note:"ISAG, Porto · 2016 – 2019"}
+],
+
+skills:[
+  {group:"Programming",items:"Python, SQL, JavaScript, Google Apps Script, HTML / CSS, pandas"},
+  {group:"Data and BI",items:"BigQuery, Looker, Power BI, Excel, Google Sheets"},
+  {group:"Integration and automation",items:"REST APIs, JSON, GitHub Actions, Zapier (with Python), Power Automate, scheduled jobs"},
+  {group:"Business systems",items:"CRM setup and administration, Insightly, Salesforce, HubSpot, Confluence"},
+  {group:"AI",items:"Claude API, Gemini, multi-step prompt workflows, structured output, Claude Code, ChatGPT / Codex"}
+],
+
+languages:["Portuguese (native)","English (C2, self-assessed)","Spanish"],
 
 projects:[
 
-{id:"egoi",ch:"origin",name:"Automated Onboarding Sequence",org:"LovelyMemories",when:"2020 – 2021",
- what:"At LovelyMemories, I automated the parts of customer onboarding that were the same every time.",
- setup:["I went through the welcome process and separated the standard steps from the ones that needed a person.", "I set up the standard steps as a triggered sequence in E-goi and kept the individual follow-up manual."],
- delivered:[["Welcome", "E-goi sends the standard sequence without someone putting it together each time."]],
- tools:["E-goi","Marketing automation","Process mapping"]},
-
-{id:"commission",ch:"record",name:"Commission &amp; Payment Scheduling",org:"Product Masters",when:"2020 – 2021",
- what:"At Product Masters, I calculated the sales team’s commission and scheduled payments each month.",
- setup:["I organised the commission calculation in a spreadsheet so I could repeat it each month.", "I used the same calculation to draw up the payment schedule rather than keeping a separate list."],
- delivered:[["Monthly", "I could use the same process again for the next payment cycle."]],
- tools:["Advanced Excel","Sales operations"]},
-
-{id:"insightly-crm",ch:"record",name:"Insightly CRM, Built From Zero",org:"Dott.pt",when:"2021 – 2022",
- what:"At Dott.pt, I set up Insightly from an empty CRM so the team could follow its sales pipeline in one place.",
- setup:["I mapped the steps the team used to move sellers through the pipeline.", "I designed the data model, custom fields, stages and user permissions from scratch.", "I set rules for stage changes, ownership and follow-ups, then connected Insightly to other systems using Zapier and REST APIs."],
- delivered:[["One CRM", "The commercial team had a shared place to track the pipeline."]],
- tools:["Insightly","Object modelling","Pipeline design","Permissions","Automation rules","Zapier","REST APIs"]},
-
-{id:"mirakl",ch:"integrate",name:"Mirakl → Insightly → Power BI",org:"Worten",when:"2022 – 2023",
- what:"At Worten, I designed and built the integration so the team could see a seller’s sales, ratings and onboarding status in one place.",
- setup:["I wrote Python clients for the Mirakl and Insightly REST APIs to sync sales, seller ratings and onboarding status.", "I ran the Python code inside Zapier so I could chain several calls in one step and set the timeouts myself.", "I combined the responses from two endpoints before writing to Insightly, rather than writing a partial record after the first response.", "I put the combined data in a Power BI dashboard for the teams who needed it."],
- delivered:[["CRM","Sales, ratings and onboarding status were available together."],["Power BI","The teams using it could use performance data to prioritise follow-up."]],
+/* ---------- featured ---------- */
+{id:"mirakl",type:"integrate",name:"Mirakl–Insightly integration",org:"Worten",when:"2022 – 2023",status:"Delivered",
+ problem:"Seller sales, ratings and onboarding status sat in two systems, Mirakl and Insightly, so the team couldn’t see them in one place.",
+ built:"I designed and built the link between the two REST APIs with Python running inside Zapier, and put the combined data in Power BI.",
+ result:"Sales, ratings and onboarding status in one CRM record, and a Power BI view the teams used to prioritise follow-up.",
+ decision:"I combined the responses from both endpoints before writing to Insightly, so the CRM never got an incomplete record.",
+ flow:["Mirakl API","Python in Zapier combines the responses","Insightly","Power BI"],
+ what:"I designed and built the integration that put a seller’s sales, ratings and onboarding status in one place.",
+ setup:["I wrote Python clients for the Mirakl and Insightly REST APIs to sync sales, seller ratings and onboarding status.","I ran the Python inside Zapier, so I could chain several calls in one step and set the timeouts myself.","I put the combined data in a Power BI dashboard for the teams who needed it."],
+ delivered:[["One record","Sales, ratings and onboarding status available together in the CRM."],["Power BI","The teams used the performance data to prioritise follow-up."]],
  tools:["Python","Mirakl API","Insightly API","REST / JSON","Zapier","Power BI"]},
 
-{id:"cross-crm",ch:"integrate",name:"Cross-CRM Workflow Automation",org:"Worten",when:"2022 – 2023",
- what:"I worked on CRM workflows at Worten so the sales and onboarding teams had less information to copy by hand.",
- setup:["I identified what needed to be copied between the systems and left out the records that didn’t.", "I built the workflows in Zapier and Power Automate."],
- delivered:[["Less copying", "The workflows reduced manual handling for Sales and Onboarding."]],
- tools:["Zapier","Power Automate","Salesforce","HubSpot"]},
+{id:"stock-monitoring",type:"tools",name:"Stock monitoring dashboard",org:"Farfetch",when:"2026",status:"Delivered",
+ problem:"About 50 managers checked shop stock in a seasonal spreadsheet. It only showed the brand breakdown for one shop at a time.",
+ built:"A dashboard in BigQuery, Apps Script and JavaScript. Managers go from their team to a store, then to the brands in it.",
+ result:"One shared view of stock across regions, with weekly snapshots to compare changes over time.",
+ decision:"I designed the query and the navigation from team to store to brand, so managers can get to the detail without rebuilding the sheet.",
+ flow:["BigQuery SQL compares stock with last year","Apps Script web app","Team → store → brand","Weekly snapshots and notes"],
+ what:"I built a dashboard that replaced a seasonal stock spreadsheet for a team of about 50 managers.",
+ setup:["I wrote BigQuery SQL to compare stock availability, assortment, intake and stock value with the same period a year earlier.","I built the web app with Apps Script and JavaScript.","I added weekly snapshots for trends, notes for follow-up, team-based access and a check that shows how recent the data is."],
+ delivered:[["One dashboard","A shared view of stock across regions, with team, store and brand detail."],["Weekly","Saved snapshots to compare changes over time."]],
+ tools:["BigQuery SQL","Google Apps Script","JavaScript","HTML / CSS","Google Sheets"]},
 
-{id:"clearance",ch:"warehouse",name:"Discontinued-Stock Analytics",org:"Worten",when:"2023 – 2024",
- what:"I used SQL to find discontinued stock that wasn’t selling and ran promotions targeting it.",
- setup:["I pulled product, stock and sales data from the warehouse and grouped slow-moving stock by category and store group.", "I targeted promotions at those groups and used a recurring report to see how clearance changed."],
- delivered:[["20<i>%</i>", "Improvement in clearance rates."], ["Reporting", "Management could follow discontinued stock and late deliveries."]],
- tools:["SQL","Enterprise data warehouse","Cohort analysis","Recurring reporting"]},
+{id:"briefing",type:"ai",name:"Monthly briefing drafts",org:"Farfetch",when:"2026",status:"Runs monthly",
+ problem:"Preparing the monthly briefing for more than 100 partners meant pulling information from several sources by hand.",
+ built:"An Apps Script workflow that combines Looker data with the email history and uses the Claude API to prepare a draft for each partner.",
+ result:"About 50 hours of preparation saved a month (my estimate). The manager reviews each draft and decides what to send.",
+ decision:"I included the full email history, so older discussions don’t get lost.",
+ flow:["Looker figures","Email history","Claude API prepares the draft","Manager reviews and sends"],
+ what:"I built a workflow that prepares monthly briefing drafts for more than 100 partners, so nobody starts from a blank page.",
+ setup:["The workflow brings the Looker figures together with the email history and pulls out the relevant context.","It uses the Claude API to prepare a draft email for each partner.","The manager uses the draft as a starting point and decides what to send."],
+ delivered:[["100+","Partners covered each month."],["≈50 h","Preparation saved a month (my estimate)."]],
+ tools:["Google Apps Script","Looker","Claude API","Google Docs","Email drafts"]},
 
-{id:"leaflet",ch:"origin",name:"Leaflet Photo Distribution",org:"Worten",when:"2023 – 2024",
- what:"I wrote a Python tool to sort leaflet photos by business unit before print.",
- setup:["I took the rules people were using to sort the photos by hand and put them into the script.", "I used fixed rules so the tool could apply the same criteria each time."],
- delivered:[["Python", "The tool took over the manual sorting."]],
- tools:["Python","Rule-based classification","File processing"]},
-
-{id:"portalpro",ch:"warehouse",name:"Management Performance Reporting",org:"PortalPRO",when:"2024 – 2025",
- what:"I led sales across real estate and condominium administration at PortalPRO and built the reports management used to follow performance.",
- setup:["I worked out which numbers management needed and set the reports up so they could compare periods.", "I trained the sales team on the process behind those numbers."],
- delivered:[["200<i>%</i>", "Revenue growth in the areas I managed."], ["1,000<i>+</i>", "Service sales delivered."]],
- tools:["Advanced Excel","Performance reporting","Account development"]},
-
-{id:"existing-integration",ch:"integrate",name:"Keeping an existing integration",org:"Farfetch",when:"2026",
- what:"A change in business model would have meant paying for a replacement integration. I checked what the new process needed and proposed keeping the existing setup.",
- setup:["I worked out what had to happen for new products to be activated.","I proposed using the existing integration rather than switching to a more expensive one.","I manage the automatic delivery of the weekly Looker extract used in product activation."],
- delivered:[["Weekly","An extract to support new product activation without replacing the integration."]],
+/* ---------- integrations ---------- */
+{id:"existing-integration",type:"integrate",name:"Keeping an existing integration",org:"Farfetch",when:"2026",status:"Runs weekly",
+ what:"A change in business model would have meant paying for a new integration. I checked what the new process needed and proposed keeping the one we had.",
+ setup:["I worked out what had to happen for new products to be activated.","I proposed keeping the existing integration instead of switching to a more expensive one.","I run the automatic weekly Looker extract that product activation depends on."],
+ delivered:[["Weekly","An extract that supports new product activation, without replacing the integration."]],
  tools:["Looker","Requirements","Integration design"]},
 
-{id:"looker",ch:"warehouse",name:"Looker reporting dashboards",org:"Farfetch",when:"2026",
- what:"I built dashboards to answer questions about sales, stock and sell-through.",
+{id:"cross-crm",type:"integrate",name:"Cross-CRM workflow automation",org:"Worten",when:"2022 – 2023",status:"Delivered",
+ what:"I built CRM workflows so the sales and onboarding teams had less data to copy by hand.",
+ setup:["I listed what had to be copied between the systems and left out the records that didn’t.","I built the workflows in Zapier and Power Automate."],
+ delivered:[["Less copying","Sales and Onboarding handled fewer records by hand."]],
+ tools:["Zapier","Power Automate","Salesforce","HubSpot"]},
+
+/* ---------- internal tools ---------- */
+{id:"retail-sourcing",type:"tools",name:"Retail sourcing dashboard",org:"Farfetch",when:"2026",status:"Delivered",
+ what:"I built a web app that follows purchase orders across the sourcing spreadsheets and shows account managers what needs their action first.",
+ setup:["I built it in Apps Script on top of the team’s sourcing spreadsheets, with each account manager’s open actions sorted to the top.","Every purchase order is checked against the spreadsheet when it opens. When two sources disagree, the app shows both values and the rows they came from instead of picking one.","Edits made in the app are written back to the spreadsheet under a lock and read back to confirm. If someone changed the cell in the meantime, the save is refused and the draft is kept.","@mentions in comments send an email and create a task the person can mark as done.","Because a full refresh took about 20 minutes, I moved the writes to the Sheets API in batches and cached the hyperlinks. It now takes about 2 minutes."],
+ delivered:[["20 → 2 min","Full data refresh, after I rewrote how the app writes and reads links."],["Two-way","Changes made in the app go back to the spreadsheet and are confirmed."]],
+ tools:["Google Apps Script","JavaScript","Sheets API","People API","Automated tests"]},
+
+{id:"boutique-app",type:"tools",name:"Performance tracking web app",org:"Farfetch",when:"2026",status:"Delivered",
+ what:"I designed and built a web app where users track KPIs and leave comments in one place.",
+ setup:["I built it with Apps Script and JavaScript and used LockService to handle edits made at the same time.","I saved weekly KPI snapshots and stored comments separately, so a source refresh doesn’t wipe the history."],
+ delivered:[["History","Users can look back at earlier KPIs and comments."],["One tool","KPIs and comments in the same place."]],
+ tools:["Google Apps Script","JavaScript","Chart.js","LockService","Google Sheets"]},
+
+{id:"tracker",type:"tools",name:"Task tracker and document sync",org:"Farfetch",when:"2026",status:"Delivered",
+ what:"I built a tracker for recurring tasks and a script that keeps nine related documents in sync.",
+ setup:["I added recurring reminders and subtasks and stored the task data in Google Drive.","A companion Apps Script writes tracker updates to the related documents."],
+ delivered:[["9 documents","Kept in sync from one tracker."]],
+ tools:["Google Apps Script","HTML / JS / CSS","Google Drive","Google Docs API"]},
+
+{id:"transition-tracker",type:"tools",name:"Commercial transition tracker",org:"Farfetch",when:"2026",status:"Tested",
+ what:"I worked on a tracker for the people following businesses as they move to a first-party (1P) model.",
+ setup:["I defined what users needed to see and edit.","Testing against the source sheet showed that the headers weren’t always in the first row.","So the Apps Script app reads columns by header name and shows where each transition stands."],
+ delivered:[["Tested","Checked against the real source sheet."]],
+ tools:["Google Apps Script","Google Sheets"]},
+
+{id:"insightly-crm",type:"tools",name:"Insightly CRM, set up from scratch",org:"Dott.pt",when:"2021 – 2022",status:"Delivered",
+ what:"I set up Insightly from an empty account so the sales team could follow its pipeline in one place.",
+ setup:["I mapped how the team moved sellers through the pipeline.","I designed the data model, custom fields, stages and user permissions.","I set rules for stage changes, ownership and follow-ups, then connected Insightly to other tools with Zapier and REST APIs."],
+ delivered:[["One CRM","The sales team tracked the whole pipeline in one shared place."]],
+ tools:["Insightly","Data model","Pipeline design","Permissions","Automation rules","Zapier","REST APIs"]},
+
+/* ---------- automation ---------- */
+{id:"confluence",type:"automate",name:"Confluence reporting pipeline",org:"Farfetch",when:"2026",status:"Runs monthly",
+ what:"I set up a workflow that updates the monthly Confluence reports, so nobody rebuilds each page by hand.",
+ setup:["Because I couldn’t create a GCP project or use local authentication, I chose GitHub Actions to run Python.","I connected the scheduled Apps Script export from Sheets to the Python workflow.","I defined how to group stores that share a Confluence page before the workflow publishes through the API."],
+ delivered:[["Monthly","Shared reports update on a schedule."],["One page","I can also rerun it for a single page."]],
+ tools:["Python","GitHub Actions","Google Apps Script","Confluence API","Google Sheets"]},
+
+{id:"leaflet",type:"automate",name:"Leaflet photo sorting",org:"Worten",when:"2023 – 2024",status:"Delivered",
+ what:"I wrote a Python tool that sorts leaflet photos by business unit before print.",
+ setup:["I turned the rules people used to sort the photos by hand into the script.","Fixed rules mean the tool applies the same criteria every time."],
+ delivered:[["Python","The script took over the manual sorting."]],
+ tools:["Python","Rule-based classification","File processing"]},
+
+/* ---------- reporting ---------- */
+{id:"looker",type:"report",name:"Looker reporting dashboards",org:"Farfetch",when:"2026",status:"In use",
+ what:"I built Looker dashboards to answer questions about sales, stock and sell-through.",
  setup:["I set up views for the figures I follow in recurring reporting.","I use them to compare performance across businesses and reporting periods."],
  delivered:[["Looker","Dashboards built around the figures people need to follow."]],
  tools:["Looker"]},
 
-{id:"stock-monitoring",
- ch:"model",
- name:"Stock monitoring dashboard",
- org:"Farfetch",
- when:"2026",
- what:"A team of around 50 people used a seasonal spreadsheet to check shop stock. They could only see the breakdown by brand for one shop at a time, so I built a dashboard that let them dig into the detail without rebuilding the sheet.",
- setup:["I wrote BigQuery SQL to compare stock availability, assortment, intake and stock value with the same period a year earlier.","I built the app with Apps Script and JavaScript so users could go from a team view to an individual store, then to the brands within it.","I added weekly snapshots for trends, notes for follow-up, team-based access and checks to show how recent the data was."],
- delivered:[["One dashboard","A shared view of stock across regions, with team, store and brand detail."],["Weekly","Saved snapshots to compare changes over time."]],
- tools:["BigQuery SQL","Google Apps Script","JavaScript","HTML / CSS","Google Sheets"]},
+{id:"portalpro",type:"report",name:"Management performance reporting",org:"PortalPRO",when:"2024 – 2025",status:"Delivered",
+ what:"I led sales in real estate and condominium management and built the reports management used to follow performance.",
+ setup:["I worked out which numbers management needed and set up the reports so they could compare periods.","I trained the sales team on the process behind those numbers."],
+ delivered:[["+200%","Revenue growth in the areas I managed."],["1,000+","Services sold."]],
+ tools:["Advanced Excel","Performance reporting","Account development"]},
 
-{id:"boutique-app",ch:"model",name:"Performance tracking web app",org:"Farfetch",when:"2026",
- what:"I designed and built a web app so users could track KPIs and leave comments in one place.",
- setup:["I built it with Apps Script and JavaScript and used LockService to handle edits made at the same time.", "I added weekly KPI snapshots and stored comments separately so a source refresh wouldn’t remove the history."],
- delivered:[["History","Users could look back at previous KPIs and comments."],["One tool","Performance tracking and comments in the same place."]],
- tools:["Google Apps Script","JavaScript","Chart.js","LockService","Google Sheets"]},
+{id:"clearance",type:"report",name:"Discontinued stock analysis",org:"Worten",when:"2023 – 2024",status:"Delivered",
+ what:"I used SQL to find discontinued stock that wasn’t selling and targeted promotions at it.",
+ setup:["I pulled product, stock and sales data from the warehouse and grouped slow-moving stock by category and store group.","I aimed promotions at those groups and used a recurring report to follow clearance."],
+ delivered:[["+20%","Better clearance rates."],["Reporting","Management could follow discontinued stock and late deliveries."]],
+ tools:["SQL","Enterprise data warehouse","Cohort analysis","Recurring reporting"]},
 
-{id:"briefing",ch:"number",name:"Monthly briefing drafts",org:"Farfetch",when:"2026",
- what:"I set up a workflow that gives people draft monthly briefing emails instead of having them start with a blank page.",
- setup:["I wanted the full history included so older discussions wouldn’t get lost.","The workflow brings Looker figures together with the history, extracts the relevant context and prepares a draft email.","People use the draft as a starting point and decide what to send."],
- delivered:[["100<i>+</i>","Businesses covered each month."],["≈50<i>h</i>","Estimated preparation time saved per month."]],
- tools:["Google Apps Script","Looker","Google Docs","Email drafts"]},
+/* ---------- applied AI ---------- */
+{id:"agentix",type:"ai",name:"Agentix: account management assistant",org:"Internal prototype",when:"2026",status:"Prototype · internal test",
+ what:"I built an AI assistant that helps account managers decide what to follow up on and prepares a first draft.",
+ setup:["The workflow turns recent operational changes into a short briefing.","The model suggests priorities and drafts follow-ups. Before showing anything, the workflow checks dates, figures and supporting data.","The account manager reviews, edits or rejects each draft. The prototype doesn’t send anything on its own."],
+ delivered:[["Internal test","It produced drafts for review. It isn’t in routine use yet."]],
+ tools:["Google Apps Script","Gemini","Google Sheets","Google Docs"]},
 
-{id:"confluence",ch:"origin",name:"Confluence Reporting Pipeline",org:"Farfetch",when:"2026",
- what:"I set up a workflow to update the monthly Confluence reports without rebuilding each page by hand.",
- setup:["I chose GitHub Actions because I couldn’t create a GCP project or run local authentication.","I connected the scheduled Apps Script export from Sheets to the Python workflow.","I defined how to group stores that share a Confluence page before the workflow updates it through the API."],
- delivered:[["Monthly","Shared reports update on a schedule."],["One page","The workflow can also be rerun for an individual page."]],
- tools:["Python","GitHub Actions","Google Apps Script","Confluence API","Google Sheets"]},
-
-{id:"tracker",ch:"model",name:"Task tracker and document sync",org:"Farfetch",when:"2026",
- what:"I designed and built a tracker for recurring tasks and wrote a script to keep nine related documents in sync.",
- setup:["I added recurring reminders and subtasks and stored the task data in Google Drive.","The companion Apps Script writes updates from the tracker to the related documents."],
- delivered:[["9","Documents kept in sync."]],
- tools:["Google Apps Script","HTML / JS / CSS","Google Drive","Google Docs API"]},
-
-{id:"transition-tracker",ch:"model",name:"Commercial transition tracker",org:"Farfetch",when:"2026",
- what:"I worked on a tracker for people following businesses moving to a first-party (1P) model.",
- setup:["I defined what users needed to see and edit.","I tested against the source sheet and found that the headers weren’t always in the first row.","The Apps Script app reads columns by their header names and shows where each transition stands."],
- delivered:[["Tested","I tested the app against the source sheet."]],
- tools:["Google Apps Script","Google Sheets"]},
-
-{id:"scoring",ch:"forward",name:"Expansion Intelligence",org:"Capstone · Porto Business School",when:"2026",
- what:"I built a tool to compare potential store locations and used actual store sales to set the weights for the scoring model.",
- setup:["I built the app to combine location data and compare candidate sites on the same criteria.","I made the weights adjustable so a user can see how changes affect the comparison."],
- delivered:[["Capstone prototype","A tool for comparing sites; not a validated forecast of future sales."]],
+/* ---------- independent and study ---------- */
+{id:"scoring",type:"report",own:true,name:"Expansion Intelligence: store location scoring",org:"Capstone · Porto Business School",when:"2026",status:"Study project",
+ what:"For my Executive Master capstone, I built a tool to compare potential store locations, with scoring weights set from actual store sales.",
+ setup:["The app combines location data and compares candidate sites on the same criteria.","The weights are adjustable, so a user can see how each change affects the comparison."],
+ delivered:[["Capstone prototype","A tool for comparing sites, not a validated sales forecast."]],
  tools:["FastAPI","React","PostGIS","Leaflet"]},
 
-{"id":"budget","ch":"forward","name":"Pocket Ledger: personal finance tracker","org":"Personal project","when":"2026","what":"I built an Android and web app to keep spending, shared expenses and reimbursements in one place.","setup":["I designed the review flow so an incoming transaction or manual entry can be checked before being categorised.","I kept shared balances separate for each person instead of mixing debts between contacts.","I built the Android and web views around the same rules and added synchronisation."],"delivered":[["Private app","Android build and web deployment documented; no public release or payments initiated by the app."]],"tools":["Kotlin","Android","Web","Supabase"]},
+{id:"workflow-builder",type:"automate",own:true,name:"Workflow builder",org:"Independent project",when:"2026",status:"Prototype",
+ what:"I built a visual editor to connect work apps and automate a process without running a separate server.",
+ setup:["The editor assembles steps from a catalogue of triggers and actions.","I kept the rules for branches, loops and schedules separate from the Apps Script runner, so I can test the logic without calling live services.","The runner executes under each user’s account and the editor keeps a history of runs."],
+ delivered:[["Working prototype","Flows can be built and tested. No public rollout."]],
+ tools:["TypeScript","Google Apps Script","Workflow editor","Automated tests"]},
 
-{"id":"agentix","ch":"number","name":"Agentix: account management assistant","org":"Internal prototype","when":"2026","what":"I built an AI assistant to help account managers decide what to follow up on and prepare a first draft.","setup":["I set up a workflow that turns recent operational changes into a short briefing.","The model suggests priorities and prepares follow-ups. The workflow checks dates, figures and supporting data before it shows the result.","I kept the decision with the account manager: review, edit or reject. The prototype does not send anything on its own."],"delivered":[["Internal test","The prototype generated a draft for review. Routine production use has not been established."]],"tools":["Google Apps Script","Gemini","Google Sheets","Google Docs"]},
+{id:"negotiation-simulator",type:"ai",own:true,name:"SPAR AI: negotiation simulator",org:"Independent prototype",when:"2026",status:"Prototype",
+ what:"I built a voice prototype for practising negotiations with an AI counterpart.",
+ setup:["The practice screen is built around a spoken exchange with the simulator.","Model and voice calls go through a server-side worker, so no service keys sit in the browser.","Sign-in and roles separate what learners and managers can see."],
+ delivered:[["Prototype","An independent practice tool, not a production rollout."]],
+ tools:["Cloudflare Workers","Supabase Auth","Gemini","Murf"]},
 
-{"id":"workflow-builder","ch":"origin","name":"Workflow builder","org":"Independent project","when":"2026","what":"I built a visual way to connect work apps and automate a process without running a separate server.","setup":["I made an editor for assembling steps from a catalogue of triggers and actions.","I separated the rules for branches, loops and schedules from the Google Apps Script runner so I could test the workflow logic without calling live services.","The runner executes under each user’s account and the editor keeps a history of runs."],"delivered":[["Working prototype","Flows can be assembled and tested; no public rollout."]],"tools":["TypeScript","Google Apps Script","Workflow editor","Automated tests"]},
+{id:"quote-to-invoice",type:"integrate",own:true,name:"Quote-to-invoice workflow",org:"Technical exercise",when:"2026",status:"Demo",
+ what:"I built a demo that turns agreed pricing and usage into an invoice draft for a person to review.",
+ setup:["I mapped quote and usage events into one place and checked which pricing terms applied.","I wrote rules for partial periods and usage above the agreed limit, and kept a record of what was approved.","A stable identifier means retries don’t create a second invoice. The accounting system’s replies are simulated."],
+ delivered:[["Working demo","The full flow, without a live accounting system."]],
+ tools:["Webhooks","Pricing rules","Audit history","Test fixtures"]},
 
-{"id":"casa3d","ch":"model","name":"Casa3D: renovation planner","org":"Independent project","when":"2026","what":"I built a browser app that turns a floor plan into a 3D view people can use to plan renovation work.","setup":["I made a guided workflow to set the scale and trace walls, doors and rooms from the plan.","From that geometry the app builds a 3D view and lets the user plan work, materials and finishes.","I kept the core workflow local to the browser so it does not depend on a backend."],"delivered":[["Browser prototype","Guided tracing and 3D visualisation; not automatic plan recognition."]],"tools":["Browser storage","3D geometry","Automated tests"]},
+{id:"catalog-images",type:"automate",own:true,name:"Catalogue image matching",org:"Automation project",when:"2026",status:"Tested",
+ what:"I built one reusable workflow to find and match product images, instead of keeping a script per catalogue.",
+ setup:["It reads product identifiers from a spreadsheet and checks the configured sources.","It confirms the product and variant match before linking an image.","Checkpoints let a batch resume without repeating rows or overwriting results."],
+ delivered:[["Reusable workflow","Tested on selected cases. I don’t claim it covers a whole catalogue."]],
+ tools:["Python","Spreadsheets","Validation","Checkpoints"]},
 
-{"id":"virtual-tours","ch":"forward","name":"Virtual tour builder","org":"Independent project","when":"2026","what":"I built a pipeline to find suitable properties, check whether their photos would work for a tour, and turn them into interactive demos.","setup":["I separated finding candidate properties from checking image quality and coverage.","A Python builder turns organised photos and a layout into connected viewpoints with a map and navigation pins.","I checked navigation and packaging and kept the tour usable offline as a self-contained HTML file."],"delivered":[["Interactive demos","Prepared tours for prospective clients; no paying clients or sales claimed."]],"tools":["Python","JavaScript","WebGL 2","HTML"]},
+{id:"casa3d",type:"tools",own:true,name:"Casa3D: renovation planner",org:"Independent project",when:"2026",status:"Prototype",
+ what:"I built a browser app that turns a floor plan into a 3D view for planning renovation work.",
+ setup:["A guided workflow sets the scale and traces walls, doors and rooms from the plan.","From that geometry the app builds a 3D view where you plan work, materials and finishes.","Everything runs in the browser, with no backend."],
+ delivered:[["Browser prototype","Guided tracing and a 3D view. It doesn’t recognise plans automatically."]],
+ tools:["Browser storage","3D geometry","Automated tests"]},
 
-{"id":"video-pipeline","ch":"origin","name":"Video production pipeline","org":"Independent project","when":"2026","what":"I built a repeatable workflow that turns a structured episode outline into a video, subtitles and a thumbnail.","setup":["I added checks for required fields, repeated material and unsupported names or numbers before rendering.","The workflow generates narration locally and renders the visuals with a browser.","It produces the video, subtitle file and publishing metadata together."],"delivered":[["Working output","Generated episodes and previews; research remains separately reviewed."]],"tools":["Python","JSON","Kokoro","Playwright"]},
+{id:"virtual-tours",type:"tools",own:true,name:"Virtual tour builder",org:"Independent project",when:"2026",status:"Demo",
+ what:"I built a pipeline that finds suitable properties, checks whether their photos work for a tour and turns them into interactive demos.",
+ setup:["Finding candidate properties is a separate step from checking image quality and coverage.","A Python builder turns organised photos and a layout into connected viewpoints with a map and navigation pins.","Each tour is a self-contained HTML file that works offline."],
+ delivered:[["Interactive demos","Tours prepared for prospective clients. No paying clients yet."]],
+ tools:["Python","JavaScript","WebGL 2","HTML"]},
 
-{"id":"quote-to-invoice","ch":"integrate","name":"Quote-to-invoice workflow","org":"Technical exercise","when":"2026","what":"I built a demo to turn agreed pricing and usage into an invoice draft a person can review.","setup":["I mapped events from the quote and product usage into one place, then checked which pricing terms applied.","I built rules for partial periods and usage above the agreed limit and kept a record of what was approved.","I used a stable identifier so retries would not create another invoice. The accounting-system replies in the demo are simulated."],"delivered":[["Working demo","Practised the full flow without connecting to a live accounting system."]],"tools":["Webhooks","Pricing rules","Audit history","Test fixtures"]},
+{id:"video-pipeline",type:"automate",own:true,name:"Video production pipeline",org:"Independent project",when:"2026",status:"Personal project",
+ what:"I built a repeatable workflow that turns a structured episode outline into a video, subtitles and a thumbnail.",
+ setup:["Before rendering, it checks for missing fields, repeated material and unsupported names or numbers.","Narration is generated locally and the visuals are rendered in a browser.","It outputs the video, subtitle file and publishing metadata together."],
+ delivered:[["Working output","Episodes and previews generated. I still review the research separately."]],
+ tools:["Python","JSON","Kokoro","Playwright"]},
 
-{"id":"negotiation-simulator","ch":"number","name":"SPAR AI: negotiation simulator","org":"Independent prototype","when":"2026","what":"I built a voice-based prototype for practising negotiations with an AI counterpart.","setup":["I built the practice screen around a spoken exchange with the simulator.","I moved model and voice calls behind a server-side worker instead of putting service keys in the browser.","I used sign-in and roles to separate what learners and managers can access."],"delivered":[["Prototype","An independent practice tool, not a production training or enterprise SSO rollout."]],"tools":["Cloudflare Workers","Supabase Auth","Gemini","Murf"]},
+{id:"budget",type:"tools",own:true,name:"Pocket Ledger: personal finance tracker",org:"Personal project",when:"2026",status:"Personal project",
+ what:"I built an Android and web app that keeps spending, shared expenses and reimbursements in one place.",
+ setup:["Every incoming transaction or manual entry goes through a review step before it’s categorised.","Shared balances stay separate per person, so debts between contacts don’t get mixed.","The Android and web versions follow the same rules and stay in sync."],
+ delivered:[["Private app","Android build and web deployment documented. No public release, and the app doesn’t start payments."]],
+ tools:["Kotlin","Android","Web","Supabase"]},
 
-{"id":"catalog-images","ch":"origin","name":"Catalogue image matching","org":"Automation project","when":"2026","what":"I built one reusable workflow to find and match product images instead of maintaining a script per catalogue.","setup":["The workflow reads product identifiers from a spreadsheet and checks configured sources.","It checks product and variant matches before linking an image.","I added checkpoints so a batch can resume without repeating rows or overwriting results."],"delivered":[["Reusable workflow","Tested selected cases; no claim that it covers an entire catalogue."]],"tools":["Python","Spreadsheets","Validation","Checkpoints"]},
-
-{"id":"fm-observatory","ch":"model","name":"Football management analysis tool","org":"Personal project","when":"2026","what":"I built a local tool to bring team, player and opponent information into one view for a football management game.","setup":["I put the data in a format that can be compared across matches and saved views.","I built dashboards and exports for reviewing form and preparing for the next match.","I kept experimental features separate from the analysis workflow."],"delivered":[["Local app","An analysis tool for my own use; not a public release."]],"tools":["Local Windows app","Reporting","Data exports"]}
-],
-
-toolkit:[
- {group:"Programming",items:["SQL","Python","JavaScript","Google Apps Script","HTML / CSS","pandas"]},
- {group:"Data & BI",items:["Looker dashboards","Power BI","Excel","Google Sheets","SQL reporting"]},
- {group:"Automation",items:["GitHub Actions (CI/CD)","Scheduled jobs & triggers","Queue-based execution","Concurrency control","Zapier (incl. embedded Python)","Power Automate"]},
- {group:"APIs & Integration",items:["REST APIs","JSON","Mirakl API","Insightly API","Anthropic Claude API","Looker API","Google Workspace APIs","Confluence API","gspread"]},
- {group:"Business Systems",items:["CRM architecture & administration","Object models & pipelines","Insightly","Salesforce","HubSpot","Confluence","Advanced Excel"]},
- {group:"AI / LLM",items:["Multi-stage prompt pipelines","Context extraction","Structured output parsing","Claude Code","ChatGPT / Codex"]}
-],
-
-education:[
- {title:"Executive Master in Business Analytics & Artificial Intelligence",org:"Porto Business School — University of Porto",when:"Jan 2026 – Dec 2026",
-  note:"Executive Master diploma, 60 ECTS."},
- {title:"Bachelor's Degree in Business Administration & Management",org:"Instituto Superior de Administração e Gestão (ISAG), Porto",when:"2016 – 2019",note:""}
-],
-
-languages:["Portuguese (native)","English","Spanish"],
-
-/* ---------------------------------------------------------
-   INTERESTS — intentionally empty. Nothing renders while it is.
-   Add entries and a "Beyond the work" block appears on Toolkit.
-   { name:"", note:"" }
-   --------------------------------------------------------- */
-interests:[]
-
+{id:"fm-observatory",type:"report",own:true,name:"Football management analysis tool",org:"Personal project",when:"2026",status:"Personal project",
+ what:"I built a local tool that brings team, player and opponent data into one view for a football management game.",
+ setup:["The data is stored so it can be compared across matches and saved views.","Dashboards and exports help me review form and prepare the next match.","Experimental features stay separate from the analysis workflow."],
+ delivered:[["Local app","For my own use. Not a public release."]],
+ tools:["Local Windows app","Reporting","Data exports"]}
+]
 };
 
 /* =========================================================== */
 const PHOTO="data:image/jpeg;base64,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";
+const TONE={"Runs monthly":"live","Runs weekly":"live","In use":"live","Delivered":"done","Tested":"test","Prototype":"test","Prototype · internal test":"test","Demo":"test","Personal project":"own","Study project":"own"};
+const LEGACY_IDS={"partner-integration":"existing-integration","partner-transition":"transition-tracker"};
+const LEGACY_HASH={"#/":"top","#/projects":"projects","#/contact":"contact","#/toolkit":"skills","#about":"top","#how-i-work":"top","#toolkit":"skills"};
+const LEGACY_CH={model:"tools",record:"tools",integrate:"integrate",origin:"automate",warehouse:"report",number:"ai",forward:"own"};
+
 const $=s=>document.querySelector(s);
-const E=s=>String(s??"").replace(/[<>]/g,c=>({'<':'&lt;','>':'&gt;'}[c]));
+const E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P=DATA.profile;
-const pad=n=>String(n).padStart(2,"0");
-const chOf=id=>DATA.projects.filter(p=>p.ch===id);
-const getCh=id=>DATA.chapters.find(c=>c.id===id);
-const previousProjectIds={"partner-integration":"existing-integration","partner-transition":"transition-tracker"};
-const getPr=id=>DATA.projects.find(p=>p.id===(previousProjectIds[id]||id));
+const getPr=id=>DATA.projects.find(p=>p.id===(LEGACY_IDS[id]||id));
+const groupOf=p=>DATA.groups.find(g=>g.id===p.type);
+const NEWTAB='<span class="vh"> (opens in a new tab)</span>';
 
+function status(p){
+  return `<span class="status" data-tone="${TONE[p.status]||"done"}"><span class="vh">Status: </span>${E(p.status)}</span>`;
+}
+function cvLink(cls,label){
+  return `<a class="${cls}" href="${E(P.cvUrl)}" target="_blank" rel="noopener">${label}<span class="vh"> (PDF, opens in a new tab)</span></a>`;
+}
 
+function hero(){
+  return `<section class="hero wrap" id="top" aria-labelledby="name">
+    <div class="id"><img src="${PHOTO}" alt="Portrait of ${E(P.name)}" width="68" height="68"><div><h1 id="name">${E(P.name)}</h1><p>${E(P.location)}</p></div></div>
+    <p class="title">${E(P.title)}</p>
+    <p class="lead">${E(P.lead)}</p>
+    <ul class="facts">${P.facts.map(f=>`<li>${E(f)}</li>`).join("")}</ul>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">See projects</a>
+      ${cvLink("btn","Download CV")}
+      <span class="textlinks"><a href="mailto:${E(P.email)}">Email</a><a href="${E(P.linkedin)}" target="_blank" rel="noopener">LinkedIn${NEWTAB}</a></span>
+    </div>
+  </section>`;
+}
 
-const topics=[
- ["start","Start here","Most projects start with a task people are tired of doing by hand or two tools that don’t talk. Here are a few ways I’ve tackled that.",[],["mirakl","stock-monitoring","workflow-builder","agentix"]],
- ["tools","I need a tool","I start with what people need to do in one place. Then I decide what the tool should let them change, what it should keep a record of, and what can stay as it is.",["model","record"],["virtual-tours","budget"]],
- ["integrate","Connect my systems","I work out which data belongs where, when it needs to move and what should happen when a call fails. In one integration I joined both API responses before saving so I didn’t write a partial record.",["integrate"]],
- ["automate","Automate a task","I look for the steps people repeat in the same way, automate those, and leave the decisions that need judgement to the person doing the work.",["origin"]],
- ["report","Make sense of my data","I start with the question someone needs to answer. Then I work back to the data, the calculations and a view they can actually use.",["warehouse","forward"],["stock-monitoring"]],
- ["ai","Could AI help?","I use code for the numbers. If AI can help with the repetitive part, like putting together a first draft, the person still gets to check it and decide what to do.",["number"]],
- ["all","All projects","Here’s everything in the portfolio. Open any example to see what I did, how I approached it and what it delivered.",[]]
-].map(([id,label,reply,groups,ids=[]])=>({id,label,reply,groups,ids}));
-function works(t,p){return t.id==="all"||t.ids.includes(p.id)||t.groups.includes(p.ch);}
-function details(p){
- const c=getCh(p.ch);
- return `<details class="case" id="case-${p.id}" data-case="${p.id}">
-  <summary><span class="case-text"><span class="case-tag">${E(c.era)}</span><strong>${p.name}</strong><span class="case-intro">${E(p.what)}</span></span><span class="case-open" aria-hidden="true"></span></summary>
-  <div class="case-body">
-   <h3>How I did it</h3><ol class="case-steps">${p.setup.map(s=>`<li>${s}</li>`).join("")}</ol>
-   <h3>What it delivered</h3><ul class="case-results">${p.delivered.map(d=>`<li><strong>${d[0]}</strong><span>${E(d[1])}</span></li>`).join("")}</ul>
-   <div class="case-foot"><div class="tools">${p.tools.map(t=>`<span>${E(t)}</span>`).join("")}</div><a href="#/p/${p.id}">Link to this project</a></div>
-  </div>
- </details>`;
+function featured(){
+  const F=DATA.featured;
+  const card=p=>`<li class="case">
+    <div><p class="label">${E(groupOf(p).label)}</p><h3>${E(p.name)}</h3><p class="meta">${E(p.org)} · ${E(p.when)}</p></div>
+    <dl>
+      <div><dt>Problem</dt><dd>${E(p.problem)}</dd></div>
+      <div><dt>What I built</dt><dd>${E(p.built)}</dd></div>
+      <div><dt>Result</dt><dd>${E(p.result)}</dd></div>
+    </dl>
+    <div class="case-foot">${status(p)}<button type="button" class="linkbtn" data-open="${p.id}" aria-label="How I built it: ${E(p.name)}">How I built it</button></div>
+  </li>`;
+  return `<section class="section wrap" id="projects" aria-labelledby="projects-h">
+    <div class="section-head"><h2 id="projects-h">${E(F.title)}</h2><p>${E(F.intro)}</p></div>
+    <ul class="featured">${F.ids.map(id=>card(getPr(id))).join("")}</ul>
+  </section>`;
 }
-function home(){
- return `
- <section class="panel hero" id="about" tabindex="-1">
-  <div class="kick"><span class="lbl">About me &amp; projects</span><span class="lbl">${E(P.location)}</span></div>
-  <div class="idcard"><img src="${PHOTO}" alt="${E(P.name)}"><div><h1 class="namemark">${E(P.name)}</h1><p class="rolemark">${E(P.discipline)}</p></div></div>
-  <p class="thesis">${E(P.thesis)}</p><p class="one-intro">${E(P.intro)}</p>
-  <div class="hero-actions"><a class="pillbtn primary" href="#projects">See what I build</a><a class="pillbtn" href="#contact">Get in touch</a></div>
- </section>
- <section class="panel deep" id="projects" tabindex="-1">
-  <div class="shead"><h2>What would you like to make easier?</h2></div>
-  <div class="topic-list" role="group" aria-label="Choose a problem">${topics.map(t=>`<button type="button" class="topic" data-topic="${t.id}" aria-pressed="${t.id==="start"}" aria-controls="topic-answer case-list">${E(t.label)}</button>`).join("")}</div>
-  <p class="topic-answer" id="topic-answer" aria-live="polite"></p><p class="lbl case-count" id="case-count"></p>
-  <div class="case-list" id="case-list">${DATA.projects.map(details).join("")}</div>
- </section>
- <section class="panel" id="how-i-work" tabindex="-1">
-  <div class="shead"><h2>How I work</h2><span class="par">From idea to something you can use</span></div>
-  <div class="steps">
-   <article class="step"><span class="sn">(01)</span><h3>Understand the work</h3><p>I start with how people do it today: where they lose time, what has to stay manual, and what would make a difference.</p></article>
-   <article class="step"><span class="sn">(02)</span><h3>Decide what to build</h3><p>I look at what can stay and what needs changing. Sometimes the answer is a small integration, not another app.</p></article>
-   <article class="step"><span class="sn">(03)</span><h3>Build it and try it</h3><p>I test it with real inputs and fix what gets in the way. A tool should be easier to use than the process it replaces.</p></article>
-  </div>
-  <details class="tool-expander" id="toolkit">
-   <summary>Tools, education and languages</summary>
-   <div class="tk">${DATA.toolkit.map(t=>`<div><h4>${E(t.group)}</h4><ul>${t.items.map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`).join("")}</div>
-   <div class="edu">${DATA.education.map(r=>`<div><h3>${E(r.title)}</h3><p>${E(r.org)}</p></div>`).join("")}</div>
-   <p class="languages">${DATA.languages.map(E).join(" · ")}</p>
-  </details>
- </section>
- <section class="panel" id="contact" tabindex="-1">
-  <div class="shead"><h2>Tell me what’s getting in the way</h2></div><p class="one-intro">${E(P.availability)}</p>
-  <div class="hero-actions"><a class="pillbtn primary" href="mailto:${E(P.email)}">Email me</a><a class="pillbtn" href="${E(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></div>
- </section>`;
+
+function experience(){
+  const row=r=>`<li class="role-row">
+    <p class="when">${E(r.when)}</p>
+    <div>
+      <h3>${E(r.org)}</h3>
+      <p class="role">${E(r.role)}</p>
+      <p class="text">${E(r.text)}</p>
+      ${r.projects.length?`<ul class="chips" aria-label="Projects at ${E(r.org)}">${r.projects.map(id=>{const p=getPr(id);return `<li><button type="button" class="chip" data-open="${p.id}">${E(p.name)}</button></li>`;}).join("")}</ul>`:""}
+    </div>
+  </li>`;
+  return `<section class="section wrap" id="experience" aria-labelledby="experience-h">
+    <div class="section-head"><h2 id="experience-h">Experience</h2><p>My roles, with the projects from each one.</p></div>
+    <ol class="roles">${DATA.experience.map(row).join("")}</ol>
+    <div class="cv-facts" id="skills">
+      <div><h3>Education</h3><ul>${DATA.education.map(e=>`<li>${E(e.title)}<span>${E(e.note)}${e.link?` · <a href="${E(e.link[1])}" target="_blank" rel="noopener">${E(e.link[0])}${NEWTAB}</a>`:""}</span></li>`).join("")}</ul></div>
+      <div><h3>Skills</h3><ul class="skills">${DATA.skills.map(s=>`<li><b>${E(s.group)}</b><span>${E(s.items)}</span></li>`).join("")}</ul></div>
+      <div><h3>Languages</h3><ul>${DATA.languages.map(l=>`<li>${E(l)}</li>`).join("")}</ul></div>
+    </div>
+  </section>`;
 }
-const stage=$("#stage");
-$("#barnav").innerHTML='<a href="#about">About</a><a href="#projects">Projects</a><a href="#how-i-work">How I work</a>';
-document.querySelector(".logo").setAttribute("href","#about");
-document.querySelector(".bar .pillbtn").setAttribute("href","#contact");
-stage.innerHTML=home();
-function setTopic(id){
- const t=topics.find(x=>x.id===id)||topics[0];
- for(const p of DATA.projects){const el=document.getElementById("case-"+p.id),show=works(t,p);el.hidden=!show;if(!show)el.open=false;}
- for(const b of stage.querySelectorAll("[data-topic]"))b.setAttribute("aria-pressed",String(b.dataset.topic===t.id));
- document.getElementById("topic-answer").textContent=t.reply;
- document.getElementById("case-count").textContent=DATA.projects.filter(p=>works(t,p)).length+" examples · tap or click to open";
+
+function library(){
+  const feat=new Set(DATA.featured.ids);
+  const row=p=>`<li class="row">
+    <div><h4><button type="button" data-open="${p.id}">${E(p.name)}</button></h4><p class="meta">${E(p.org)} · ${E(p.when)}</p></div>
+    <p class="sum">${E(p.what)}</p>
+    ${status(p)}
+  </li>`;
+  const block=(g,list)=>list.length?`<div class="group" id="g-${g.id}"><h3>${E(g.title)}</h3><p>${E(g.lede)}</p><ul class="rows">${list.map(row).join("")}</ul></div>`:"";
+  const work=DATA.groups.map(g=>block(g,DATA.projects.filter(p=>!p.own&&!feat.has(p.id)&&p.type===g.id))).join("");
+  const own=block(DATA.ownGroup,DATA.projects.filter(p=>p.own));
+  return `<section class="section wrap" id="more" aria-labelledby="more-h">
+    <div class="section-head"><h2 id="more-h">More projects</h2><p>Everything else, grouped by the kind of work. Open any project for the details.</p></div>
+    ${work}${own}
+  </section>`;
 }
-stage.addEventListener("click",ev=>{const btn=ev.target.closest("[data-topic]");if(btn)setTopic(btn.dataset.topic);});
-function moveTo(el,focus){if(el)requestAnimationFrame(()=>{el.scrollIntoView({block:"start"});if(focus)focus.focus({preventScroll:true});});}
-function readAddress(){
- const hash=location.hash;
- if(hash.startsWith("#/p/")){
-  const p=getPr(hash.slice(4));if(!p)return;
-  setTopic("all");const el=document.getElementById("case-"+p.id);el.open=true;moveTo(el,el.querySelector("summary"));return;
- }
- if(hash.startsWith("#/c/")){
-  const chap=hash.slice(4),id=({model:"tools",record:"tools",integrate:"integrate",origin:"automate",warehouse:"report",forward:"report",number:"ai"})[chap]||"all";
-  setTopic(id);const el=document.getElementById("projects");moveTo(el,el);return;
- }
- const id=({"#/projects":"projects","#/toolkit":"toolkit","#/contact":"contact","#/":"about"})[hash];
- if(id){const el=document.getElementById(id);if(id==="toolkit"){el.open=true;moveTo(el,el.querySelector("summary"));}else moveTo(el,el);}
+
+function contact(){
+  return `<section class="section wrap contact" id="contact" aria-labelledby="contact-h">
+    <div class="section-head"><h2 id="contact-h">Get in touch</h2><p>${E(P.contact)}</p></div>
+    <p class="mail"><a href="mailto:${E(P.email)}">${E(P.email)}</a></p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:${E(P.email)}">Email me</a>
+      ${cvLink("btn","Download CV")}
+      <a class="btn" href="${E(P.linkedin)}" target="_blank" rel="noopener">LinkedIn${NEWTAB}</a>
+    </div>
+  </section>`;
 }
-setTopic("start");
-addEventListener("hashchange",readAddress);
-if(location.hash)requestAnimationFrame(()=>{readAddress();if(/^#[a-z-]+$/.test(location.hash))moveTo(document.getElementById(location.hash.slice(1)));});
+
+function detail(p){
+  const g=groupOf(p);
+  const sec=(t,body)=>`<section class="d-sec"><h3>${t}</h3>${body}</section>`;
+  let h=`<div class="d-head"><p class="label">${E(p.own?DATA.ownGroup.title:g.label)}</p><h2 id="project-title" tabindex="-1">${E(p.name)}</h2><p class="d-meta"><span>${E(p.org)} · ${E(p.when)}</span>${status(p)}</p></div>`;
+  h+=p.problem?sec("The problem",`<p>${E(p.problem)}</p>`):`<p class="d-what">${E(p.what)}</p>`;
+  if(p.flow)h+=sec("How it works",`<ol class="flow">${p.flow.map(f=>`<li><span>${E(f)}</span></li>`).join("")}</ol>`);
+  h+=sec("What I did",`<ol class="d-steps">${p.setup.map(s=>`<li>${E(s)}</li>`).join("")}</ol>`);
+  if(p.decision)h+=sec("A decision I made",`<p class="decision">${E(p.decision)}</p>`);
+  h+=sec("Result",`<ul class="results">${p.delivered.map(([k,v])=>`<li><strong>${E(k)}</strong><span>${E(v)}</span></li>`).join("")}</ul>`);
+  h+=sec("Tools",`<ul class="tags">${p.tools.map(t=>`<li>${E(t)}</li>`).join("")}</ul>`);
+  return h;
+}
+
+/* ---------- render ---------- */
+const main=$("#main");
+main.innerHTML=hero()+featured()+experience()+library()+contact();
+$("#bar-cv").href=P.cvUrl;
+
+/* ---------- project panel ---------- */
+const dlg=$("#project"),dlgBody=$("#project-body"),dlgScroll=$("#project-scroll");
+let lastFocus=null,pushed=false;
+
+function openProject(id,push=true){
+  const p=getPr(id);if(!p)return;
+  dlgBody.innerHTML=detail(p);
+  if(!dlg.open){lastFocus=document.activeElement;dlg.showModal();}
+  dlgScroll.scrollTop=0;
+  $("#project-title").focus();
+  const h="#/p/"+p.id;
+  if(push&&location.hash!==h){history.pushState(null,"",h);pushed=true;}
+}
+dlg.addEventListener("close",()=>{
+  if(location.hash.startsWith("#/p/")){
+    if(pushed){pushed=false;history.back();}
+    else history.replaceState(null,"",location.pathname+location.search);
+  }
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+  lastFocus=null;
+});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+document.addEventListener("click",e=>{
+  const open=e.target.closest("[data-open]");
+  if(open){openProject(open.dataset.open);return;}
+  if(e.target.closest("[data-close]"))dlg.close();
+});
+
+/* ---------- addresses (old links keep working) ---------- */
+function route(initial){
+  const h=location.hash;
+  if(h.startsWith("#/p/")){
+    const p=getPr(decodeURIComponent(h.slice(4)));
+    if(p){openProject(p.id,false);pushed=!initial;}
+    return;
+  }
+  if(dlg.open){pushed=false;dlg.close();}
+  let id=LEGACY_HASH[h];
+  if(h.startsWith("#/c/"))id="g-"+(LEGACY_CH[h.slice(4)]||"integrate");
+  if(!id&&initial&&h.length>1)id=h.slice(1);
+  const el=id&&document.getElementById(id);
+  if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start",behavior:initial?"instant":"smooth"}));
+}
+addEventListener("hashchange",()=>route(false));
+if(location.hash)route(true);
 </script>
 </body>
 </html>
-
