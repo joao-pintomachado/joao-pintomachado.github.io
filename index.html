@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>João Pinto Machado · Automation, integrations and internal tools</title>
-<meta name="description" content="João Pinto Machado, Porto. I build tools that cut manual work and connect systems that don’t talk to each other. Projects, experience and CV.">
+<title>João Pinto Machado · Business &amp; Technical Solutions</title>
+<meta name="description" content="João Pinto Machado, Porto. Commercial experience combined with hands-on implementation, systems integration and workflow automation. Projects, experience and CV.">
 <link rel="canonical" href="https://joao-pintomachado.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://joao-pintomachado.github.io/">
-<meta property="og:title" content="João Pinto Machado · Automation, integrations and internal tools">
-<meta property="og:description" content="I build tools that cut manual work and connect systems that don’t talk to each other. Porto, open to remote work.">
+<meta property="og:title" content="João Pinto Machado · Business &amp; Technical Solutions">
+<meta property="og:description" content="Commercial experience combined with hands-on technical implementation, integrations and automation. Porto, open to remote work.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E1313">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,7 +234,7 @@ dialog.panel[open]{animation:slide .28s cubic-bezier(.2,.8,.3,1)}
 <footer>
   <div class="wrap">
     <span>João Pinto Machado · Porto, Portugal</span>
-    <span>Automation, integrations and internal tools</span>
+    <span>Business &amp; Technical Solutions</span>
   </div>
 </footer>
 
@@ -266,19 +266,19 @@ const DATA = {
 
 profile:{
   name:"João Pinto Machado",
-  title:"Automation, integrations and internal tools",
-  lead:"I build tools that cut manual work and connect systems that don’t talk to each other. I start with the people who do the work, design the flow and test the solution with real data.",
+  title:"Business & Technical Solutions",
+  lead:"I combine a commercial background with hands-on technical implementation. I understand how teams work, identify what slows them down, and build the tools, integrations and automations they need.",
   facts:["Account Manager, Merchant Brand Operations at Farfetch","Executive Master in Business Analytics & AI, Porto Business School"],
   location:"Porto, Portugal · open to remote work",
   email:"joao.pintomachado@gmail.com",
   linkedin:"https://www.linkedin.com/in/joao-pinto-machado/",
   cvUrl:"https://docs.google.com/document/d/1tZrWEBv-pSdSBSpfRUWZhY-EiYZSMNBEaw1dJXnI6F4/export?format=pdf",
-  contact:"Designing solutions and getting them running is the work I want to do full-time. I live in Porto and I’m open to remote work. If you’re hiring for automation, integrations or internal tools, I’d be glad to talk."
+  contact:"I want to work with teams or customers to understand their needs, design the right solution and implement it. I live in Porto and I’m open to remote work. If you’re hiring for technical implementation, integrations or automation, I’d be glad to talk."
 },
 
 featured:{
   title:"Start with these three",
-  intro:"An integration, an internal tool and an AI workflow. Each card shows the problem, what I built and where it stands. Open one for the flow and the decisions behind it.",
+  intro:"Three examples of how I turn business problems into working solutions: an integration, an internal tool and an AI workflow. Each card shows the need, what I built and where it stands. Open one for the flow and the decisions behind it.",
   ids:["mirakl","stock-monitoring","briefing"]
 },
 
@@ -326,7 +326,7 @@ projects:[
 
 /* ---------- featured ---------- */
 {id:"mirakl",type:"integrate",name:"Mirakl–Insightly integration",org:"Worten",when:"2022 – 2023",status:"Delivered",
- problem:"Seller sales, ratings and onboarding status sat in two systems, Mirakl and Insightly, so the team couldn’t see them in one place.",
+ problem:"Sales and onboarding teams needed to prioritise follow-up, but seller sales, ratings and onboarding status sat in two systems, Mirakl and Insightly.",
  built:"I designed and built the link between the two REST APIs with Python running inside Zapier, and put the combined data in Power BI.",
  result:"Sales, ratings and onboarding status in one CRM record, and a Power BI view the teams used to prioritise follow-up.",
  decision:"I combined the responses from both endpoints before writing to Insightly, so the CRM never got an incomplete record.",
@@ -337,7 +337,7 @@ projects:[
  tools:["Python","Mirakl API","Insightly API","REST / JSON","Zapier","Power BI"]},
 
 {id:"stock-monitoring",type:"tools",name:"Stock monitoring dashboard",org:"Farfetch",when:"2026",status:"Delivered",
- problem:"About 50 managers checked shop stock in a seasonal spreadsheet. It only showed the brand breakdown for one shop at a time.",
+ problem:"A team of about 50 managers needed to identify stock trends and decide where to follow up. The seasonal spreadsheet only showed the brand breakdown for one shop at a time.",
  built:"A dashboard in BigQuery, Apps Script and JavaScript. Managers go from their team to a store, then to the brands in it.",
  result:"One shared view of stock across regions, with weekly snapshots to compare changes over time.",
  decision:"I designed the query and the navigation from team to store to brand, so managers can get to the detail without rebuilding the sheet.",
@@ -348,7 +348,7 @@ projects:[
  tools:["BigQuery SQL","Google Apps Script","JavaScript","HTML / CSS","Google Sheets"]},
 
 {id:"briefing",type:"ai",name:"Monthly briefing drafts",org:"Farfetch",when:"2026",status:"Runs monthly",
- problem:"Preparing the monthly briefing for more than 100 partners meant pulling information from several sources by hand.",
+ problem:"Account managers needed to understand each partner’s performance and history before preparing monthly briefings. For more than 100 partners, that meant pulling information from several sources by hand.",
  built:"An Apps Script workflow that combines Looker data with the email history and uses the Claude API to prepare a draft for each partner.",
  result:"About 50 hours of preparation saved a month (my estimate). The manager reviews each draft and decides what to send.",
  decision:"I included the full email history, so older discussions don’t get lost.",
